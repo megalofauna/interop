@@ -375,7 +375,7 @@ rule frames both orientations. Segmented tabs are horizontal.
 | Layout | The fieldset is an `inline-grid` with `grid-auto-columns: 1fr`, so every segment is as wide as the widest label. The labels are direct children |
 | Segment | The label. The input is transparent and fills it (`inset: 0`), so it takes the clicks and the focus ring |
 | Frame | `fieldset::before`, anchored from the first segment's start to the last segment's end with logical `anchor()` sides, outset by the frame padding and border. The legend stays outside it with no wrapper |
-| Pill | `fieldset::after`, anchored to the checked segment. In Chromium it slides when the selection changes, with the shared transition tokens. Firefox and Safari move it without the slide: they do not transition an inset when its anchor changes |
+| Pill | `fieldset::after`, anchored to the checked segment. In Chromium it slides when the selection changes, with the shared transition tokens. Firefox and Safari move it without the slide: they do not transition an inset when its anchor changes. The optional `interop/segmented-pill` add-on slides it in all three: it places the pill from measured px values and slides it with the Web Animations API (`pseudoElement: "::after"`), because WebKit does not transition an inset of the pill at all |
 | Divider | `label::before` between two unchecked segments |
 | Focus ring | Inside the segment. On the pill it takes the checked text color, which contrasts with the pill |
 | Anchor scope | The control sets `anchor-scope` on its three anchor names, so with several segmented controls or tab lists on a page each frame and pill find their own segments. Without it Safari drew the drawer's Theme control's frame and pill elsewhere on the page |

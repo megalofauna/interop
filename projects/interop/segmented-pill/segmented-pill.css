@@ -1,0 +1,19 @@
+/*
+ * Places the segmented pill from the box bindSegmentedPill() measures, instead of from its anchor.
+ * The script slides it between boxes itself, with the Web Animations API, so the pill takes no
+ * transition here. With no attribute, nothing here applies, so the stylesheet can load everywhere.
+ */
+
+:where(
+	fieldset[interop-radio-group~="segmented"],
+	interop-tabs[itx-variant~="segmented"] > [role="tablist"]
+)[data-segmented-pill]::after {
+	position-anchor: auto;
+	top: var(--itx-segmented-pill-top);
+	left: var(--itx-segmented-pill-left);
+	bottom: auto;
+	right: auto;
+	width: var(--itx-segmented-pill-width);
+	height: var(--itx-segmented-pill-height);
+	transition-property: none;
+}
