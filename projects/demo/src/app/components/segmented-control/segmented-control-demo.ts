@@ -1,7 +1,9 @@
 import { Component, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { bindRadioHomeEnd, bindSegmentedFit } from "interop";
+import { bindSegmentedPill } from "interop/segmented-pill";
 import { InteropCodeBlock } from "interop/code-block";
+import { InteropIcon } from "interop/icon";
 import { each } from "../../example/bind-each";
 import { DemoExample } from "../../example/example";
 import basic from "./examples/basic.html";
@@ -11,6 +13,7 @@ import icons from "./examples/icons.html";
 import looksCss from "./examples/looks.css";
 import looks from "./examples/looks.html";
 import nothing from "./examples/nothing.html";
+import pill from "./examples/pill.html";
 import rtl from "./examples/rtl.html";
 import sizes from "./examples/sizes.html";
 import vertical from "./examples/vertical.html";
@@ -19,7 +22,7 @@ import { examples as snippets } from "./segmented-control-examples";
 @Component({
 	selector: "demo-segmented-control",
 	host: { "itx-flow": "" },
-	imports: [DemoExample, InteropCodeBlock, RouterLink],
+	imports: [DemoExample, InteropCodeBlock, InteropIcon, RouterLink],
 	templateUrl: "./segmented-control-demo.html",
 })
 export class SegmentedControlDemo {
@@ -34,6 +37,7 @@ export class SegmentedControlDemo {
 		homeEnd,
 		disabled,
 		nothing,
+		pill,
 		rtl,
 	};
 	protected readonly view = signal("grid");
@@ -42,6 +46,12 @@ export class SegmentedControlDemo {
 	protected readonly fit = each<HTMLElement>(
 		'fieldset[interop-radio-group~="segmented"]',
 		(group) => bindSegmentedFit(group),
+	);
+
+	/** Slides the pill to the selected segment in every engine; see the section on the pill. */
+	protected readonly pill = each<HTMLElement>(
+		'fieldset[interop-radio-group~="segmented"]',
+		(group) => bindSegmentedPill(group),
 	);
 
 	protected readonly bindView = (root: HTMLElement) => {
