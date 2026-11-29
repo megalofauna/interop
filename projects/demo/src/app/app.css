@@ -47,11 +47,16 @@
 		light-dark(var(--itx-neutral-200), var(--itx-neutral-800));
 }
 
+/* Holds the nav and the content. Narrow, it steps aside and both sit in the shell grid. */
+.body {
+	display: contents;
+}
+
 .title {
 	flex: 1;
 }
 
-.shell > main {
+.body > main {
 	grid-area: main;
 	min-inline-size: 0;
 	padding: var(--itx-space-4);
@@ -79,8 +84,19 @@
 			);
 		grid-template-areas:
 			"header header header header"
-			". nav main ."
+			"body body body body"
 			"footer footer footer footer";
+	}
+
+	/*
+	 * A row of its own on the shell's columns. It ends where the footer starts, so the sticky nav,
+	 * which can only stick inside its parent, stops there instead of covering the footer.
+	 */
+	.body {
+		grid-area: body;
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-template-areas: ". nav main .";
 	}
 
 	.menu {
@@ -118,7 +134,7 @@
 		padding-inline: var(--itx-space-0) var(--itx-space-12);
 	}
 
-	.shell > main {
+	.body > main {
 		padding: var(--itx-space-8);
 	}
 }
