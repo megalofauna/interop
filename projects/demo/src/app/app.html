@@ -81,121 +81,132 @@
 		</footer>
 	</dialog>
 
-	<nav #nav id="site-nav" interop-popover="drawer" popover aria-label="Pages">
-		<ul interop-tree role="list">
-			<li>
-				<details open>
-					<summary>Foundations</summary>
-					<ul role="list">
-						<li>
-							<a
-								routerLink="/foundations/flow"
-								routerLinkActive="active"
-								ariaCurrentWhenActive="page"
-								>Flow</a
-							>
-						</li>
-						<li>
-							<a
-								routerLink="/foundations/typography"
-								routerLinkActive="active"
-								ariaCurrentWhenActive="page"
-								>Typography</a
-							>
-						</li>
-					</ul>
-				</details>
-			</li>
-			<li>
-				<details open>
-					<summary>Components</summary>
-					<ul role="list">
-						<li>
-							<a
-								routerLink="/components"
-								routerLinkActive="active"
-								[routerLinkActiveOptions]="{ exact: true }"
-								ariaCurrentWhenActive="page"
-								>All components</a
-							>
-						</li>
-						@for (entry of catalog; track entry.slug) {
+	<div class="body">
+		<nav #nav id="site-nav" interop-popover="drawer" popover aria-label="Pages">
+			<ul interop-tree role="list">
+				<li>
+					<a
+						routerLink="/"
+						routerLinkActive="active"
+						[routerLinkActiveOptions]="{ exact: true }"
+						ariaCurrentWhenActive="page"
+						>Home</a
+					>
+				</li>
+				<li>
+					<details open>
+						<summary>Foundations</summary>
+						<ul role="list">
 							<li>
 								<a
-									[routerLink]="'/components/' + entry.slug"
+									routerLink="/foundations/flow"
 									routerLinkActive="active"
 									ariaCurrentWhenActive="page"
-									>{{ entry.title }}</a
+									>Flow</a
 								>
 							</li>
-						}
-					</ul>
-				</details>
-			</li>
-			<li>
-				<details open>
-					<summary>Labs</summary>
-					<ul role="list">
-						<li>
-							<a
-								routerLink="/labs/badge"
-								routerLinkActive="active"
-								ariaCurrentWhenActive="page"
-								>Badge</a
-							>
-						</li>
-						<li>
-							<a
-								routerLink="/labs/button"
-								routerLinkActive="active"
-								ariaCurrentWhenActive="page"
-								>Button</a
-							>
-						</li>
-						<li>
-							<a
-								routerLink="/labs/table"
-								routerLinkActive="active"
-								ariaCurrentWhenActive="page"
-								>Table</a
-							>
-						</li>
-						<li>
-							<a
-								routerLink="/labs/track"
-								routerLinkActive="active"
-								ariaCurrentWhenActive="page"
-								>Track</a
-							>
-						</li>
-					</ul>
-				</details>
-			</li>
-		</ul>
-		<!-- The header's Theme control, in the drawer while the navigation is one. -->
-		<div class="theme">
-			<fieldset
-				interop-radio-group="segmented"
-				itx-size="sm"
-				interopColorScheme
-			>
-				<legend>Theme</legend>
-				<label
-					><input type="radio" name="menu-theme" value="light" /> Light</label
+							<li>
+								<a
+									routerLink="/foundations/typography"
+									routerLinkActive="active"
+									ariaCurrentWhenActive="page"
+									>Typography</a
+								>
+							</li>
+						</ul>
+					</details>
+				</li>
+				<li>
+					<details open>
+						<summary>Components</summary>
+						<ul role="list">
+							<li>
+								<a
+									routerLink="/components"
+									routerLinkActive="active"
+									[routerLinkActiveOptions]="{ exact: true }"
+									ariaCurrentWhenActive="page"
+									>All components</a
+								>
+							</li>
+							@for (entry of catalog; track entry.slug) {
+								<li>
+									<a
+										[routerLink]="'/components/' + entry.slug"
+										routerLinkActive="active"
+										ariaCurrentWhenActive="page"
+										>{{ entry.title }}</a
+									>
+								</li>
+							}
+						</ul>
+					</details>
+				</li>
+				<li>
+					<details open>
+						<summary>Labs</summary>
+						<ul role="list">
+							<li>
+								<a
+									routerLink="/labs/badge"
+									routerLinkActive="active"
+									ariaCurrentWhenActive="page"
+									>Badge</a
+								>
+							</li>
+							<li>
+								<a
+									routerLink="/labs/button"
+									routerLinkActive="active"
+									ariaCurrentWhenActive="page"
+									>Button</a
+								>
+							</li>
+							<li>
+								<a
+									routerLink="/labs/table"
+									routerLinkActive="active"
+									ariaCurrentWhenActive="page"
+									>Table</a
+								>
+							</li>
+							<li>
+								<a
+									routerLink="/labs/track"
+									routerLinkActive="active"
+									ariaCurrentWhenActive="page"
+									>Track</a
+								>
+							</li>
+						</ul>
+					</details>
+				</li>
+			</ul>
+			<!-- The header's Theme control, in the drawer while the navigation is one. -->
+			<div class="theme">
+				<fieldset
+					interop-radio-group="segmented"
+					itx-size="sm"
+					interopColorScheme
 				>
-				<label
-					><input type="radio" name="menu-theme" value="dark" /> Dark</label
-				>
-				<label
-					><input type="radio" name="menu-theme" value="system" /> System</label
-				>
-			</fieldset>
-		</div>
-	</nav>
+					<legend>Theme</legend>
+					<label
+						><input type="radio" name="menu-theme" value="light" /> Light</label
+					>
+					<label
+						><input type="radio" name="menu-theme" value="dark" /> Dark</label
+					>
+					<label
+						><input type="radio" name="menu-theme" value="system" /> System</label
+					>
+				</fieldset>
+			</div>
+		</nav>
 
-	<main>
-		<router-outlet />
-	</main>
+		<main>
+			<router-outlet />
+		</main>
+	</div>
 
 	<section interop-toasts popover="manual" aria-label="Notifications"></section>
 

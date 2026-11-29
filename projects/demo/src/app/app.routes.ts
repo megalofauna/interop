@@ -85,7 +85,12 @@ const componentRoutes: Routes = catalog.map((entry) => ({
 }));
 
 export const routes: Routes = [
-	{ path: "", pathMatch: "full", redirectTo: "components" },
+	{
+		path: "",
+		pathMatch: "full",
+		title: "Home",
+		loadComponent: () => import("./home/home").then((m) => m.Home),
+	},
 	{
 		path: "components",
 		title: "Components",
