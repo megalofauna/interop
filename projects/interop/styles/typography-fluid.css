@@ -9,6 +9,14 @@
  * body roles stay fixed, and so does h3's line height, which is 28px at both ends.
  *
  * The preferred value includes a rem term, so text still scales with the browser's font size.
+ *
+ * With reset.css, `itx-font` takes the fluid roles too. Each is the same role as its fixed
+ * counterpart, with the fluid size and line height. Import this file after reset.css: both share
+ * the itx-reset layer, where the later rule wins.
+ *
+ *   <h1 itx-font="fh1">
+ *
+ * Fluid roles: fdisplay, fh1–fh4.
  */
 
 :root {
@@ -21,8 +29,8 @@
 	--itx-line-height-fdisplay: clamp(2.5rem, 2.351852rem + 0.740741vw, 3rem);
 
 	/* 20px at 320px, 24px at 1400px. */
-	--itx-font-size-fh2: clamp(1.25rem, 1.175926rem + 0.370370vw, 1.5rem);
-	--itx-line-height-fh2: clamp(1.75rem, 1.675926rem + 0.370370vw, 2rem);
+	--itx-font-size-fh2: clamp(1.25rem, 1.175926rem + 0.37037vw, 1.5rem);
+	--itx-line-height-fh2: clamp(1.75rem, 1.675926rem + 0.37037vw, 2rem);
 
 	/* 18px at 320px, 20px at 1400px. */
 	--itx-font-size-fh3: clamp(1.125rem, 1.087963rem + 0.185185vw, 1.25rem);
@@ -30,5 +38,39 @@
 	/* 16px at 320px, 18px at 1400px. */
 	--itx-font-size-fh4: clamp(1rem, 0.962963rem + 0.185185vw, 1.125rem);
 	/* 24px at 320px, 28px at 1400px. */
-	--itx-line-height-fh4: clamp(1.5rem, 1.425926rem + 0.370370vw, 1.75rem);
+	--itx-line-height-fh4: clamp(1.5rem, 1.425926rem + 0.37037vw, 1.75rem);
+}
+
+@layer itx-reset {
+	:where([itx-font="fdisplay"]) {
+		font-size: var(--itx-font-size-fdisplay);
+		line-height: var(--itx-line-height-fdisplay);
+		color: var(--itx-color-display);
+		font-weight: var(--itx-font-weight-display);
+	}
+	:where([itx-font="fh1"]) {
+		font-size: var(--itx-font-size-fh1);
+		line-height: var(--itx-line-height-fh1);
+		color: var(--itx-color-h1);
+		font-weight: var(--itx-font-weight-h1);
+	}
+	:where([itx-font="fh2"]) {
+		font-size: var(--itx-font-size-fh2);
+		line-height: var(--itx-line-height-fh2);
+		color: var(--itx-color-h2);
+		font-weight: var(--itx-font-weight-h2);
+	}
+	/* h3's line height is 28px at both ends, so it keeps the fixed one. */
+	:where([itx-font="fh3"]) {
+		font-size: var(--itx-font-size-fh3);
+		line-height: var(--itx-line-height-h3);
+		color: var(--itx-color-h3);
+		font-weight: var(--itx-font-weight-h3);
+	}
+	:where([itx-font="fh4"]) {
+		font-size: var(--itx-font-size-fh4);
+		line-height: var(--itx-line-height-fh4);
+		color: var(--itx-color-h4);
+		font-weight: var(--itx-font-weight-h4);
+	}
 }

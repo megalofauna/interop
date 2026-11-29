@@ -54,6 +54,7 @@
 							"projects/interop/interop.css",
 							"projects/interop/segmented-pill/segmented-pill.css",
 							"projects/interop/styles/reset.css",
+							"projects/interop/styles/typography-fluid.css",
 							"projects/demo/src/styles.css"
 						],
 						"loader": {
