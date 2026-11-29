@@ -84,6 +84,15 @@
 	<nav #nav id="site-nav" interop-popover="drawer" popover aria-label="Pages">
 		<ul interop-tree role="list">
 			<li>
+				<a
+					routerLink="/"
+					routerLinkActive="active"
+					[routerLinkActiveOptions]="{ exact: true }"
+					ariaCurrentWhenActive="page"
+					>Home</a
+				>
+			</li>
+			<li>
 				<details open>
 					<summary>Foundations</summary>
 					<ul role="list">
