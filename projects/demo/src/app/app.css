@@ -28,7 +28,7 @@
 		"main"
 		"footer";
 	min-block-size: 100dvh;
-	background-color: light-dark(var(--itx-neutral-50), var(--itx-neutral-950));
+	background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-900));
 }
 
 .shell > header {
@@ -42,7 +42,7 @@
 	box-sizing: border-box;
 	block-size: var(--shell-header-block-size);
 	padding-inline: calc(var(--shell-gutter) + var(--itx-space-4));
-	background-color: light-dark(Canvas, var(--itx-neutral-900));
+	background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-900));
 	border-block-end: 1px solid
 		light-dark(var(--itx-neutral-200), var(--itx-neutral-800));
 }
@@ -60,8 +60,8 @@
 	grid-area: main;
 	min-inline-size: 0;
 	padding: var(--itx-space-4);
-	/*background-color: light-dark(var(--itx-neutral-50), var(--itx-neutral-900));*/
-	background-color: light-dark(var(--itx-neutral-50), var(--itx-neutral-950));
+	/*background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-9000);*/
+	background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-900));
 
 	h1 {
 		margin-top: var(--itx-space-12);

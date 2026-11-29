@@ -6,6 +6,7 @@
 	/* Every icon in the button: 16, 16, 20 and 24px at xs, sm, default and lg. An icon's own itx-size or size wins. */
 	--itx-icon-size: var(--itx-icon-size-md);
 	--itx-button-font-size: var(--itx-font-size-p);
+	--itx-button-font-weight: 500;
 	--itx-button-line-height: 1;
 
 	--itx-button-color: light-dark(var(--itx-neutral-900), var(--itx-neutral-50));
@@ -22,7 +23,7 @@
 
 	--itx-button-border-width: var(--itx-border-width);
 	--itx-button-border-style: solid;
-	--itx-button-border-color: light-dark(var(--itx-neutral-300), var(--itx-neutral-700));
+	--itx-button-border-color: light-dark(var(--itx-neutral-300), var(--itx-neutral-950));
 	--itx-button-border-color-hover: var(--itx-button-border-color);
 	--itx-button-border-color-active: var(--itx-button-border-color);
 	--itx-button-border-color-focus-visible: var(--itx-button-border-color);

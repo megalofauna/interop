@@ -10,6 +10,7 @@
 	padding-inline: var(--itx-button-padding-inline);
 	font: inherit;
 	font-size: var(--itx-button-font-size);
+	font-weight: var(--itx-button-font-weight);
 	line-height: var(--itx-button-line-height);
 	color: var(--itx-button-color);
 	background-color: var(--itx-button-background-color);

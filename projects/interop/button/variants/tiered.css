@@ -1,0 +1,25 @@
+:where([interop-button~="primary"]) {
+	--itx-button-color: light-dark(var(--itx-neutral-200), var(--itx-neutral-800));
+	--itx-button-background-color: light-dark(var(--itx-neutral-700), var(--itx-neutral-300));
+	--itx-button-background-color-hover: light-dark(var(--itx-neutral-900), var(--itx-neutral-50));
+	--itx-button-background-color-active: light-dark(var(--itx-neutral-700), var(--itx-neutral-300));
+	--itx-button-border-color: light-dark(var(--itx-neutral-300), var(--itx-neutral-900));
+}
+:where([interop-button~="secondary"]) {
+	--itx-button-background-color: light-dark(var(--itx-neutral-300), var(--itx-neutral-700));
+	--itx-button-background-color-hover: light-dark(var(--itx-neutral-200), var(--itx-neutral-600));
+	--itx-button-background-color-active: light-dark(var(--itx-neutral-300), var(--itx-neutral-700));
+	--itx-button-border-color: light-dark(var(--itx-neutral-300), var(--itx-neutral-800));
+}
+:where([interop-button~="tertiary"]) {
+	--itx-button-background-color: transparent;
+	--itx-button-background-color-hover: transparent;
+	--itx-button-background-color-active: transparent;
+	--itx-button-color: light-dark(var(--itx-neutral-600), var(--itx-neutral-350));
+	--itx-button-color-hover: light-dark(var(--itx-neutral-900), var(--itx-neutral-300));
+	--itx-button-color-active: light-dark(var(--itx-neutral-600), var(--itx-neutral-500));
+	--itx-button-border-width: var(--itx-border-width-strong);
+	--itx-button-border-color: light-dark(var(--itx-neutral-350), var(--itx-neutral-500));
+	--itx-button-border-color-hover: light-dark(var(--itx-neutral-800), var(--itx-neutral-200));
+	--itx-button-border-color-active: light-dark(var(--itx-neutral-400), var(--itx-neutral-400));
+}
