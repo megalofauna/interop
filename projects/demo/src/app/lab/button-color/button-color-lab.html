@@ -1,0 +1,67 @@
+<h1>Button color <span interop-badge>Lab</span></h1>
+<p>
+	Four candidate looks for a danger button,
+	<code>&lt;button interop-button itx-color="danger"&gt;</code>, from the most
+	subtle to the least at rest. Each follows the page's scheme. Text needs 4.5:1
+	against the fill, and the edge 3:1 against the page.
+</p>
+
+<ng-template #icon let-look>
+	@if (look.icon) {
+		<svg interop-icon name="tabler-alert-triangle"></svg>
+	}
+</ng-template>
+
+@for (look of looks; track look.id) {
+	<section class="look" [attr.data-look]="look.id">
+		<h2>{{ look.name }}</h2>
+		<p>{{ look.note }}</p>
+		<div class="row">
+			<button
+				type="button"
+				interop-button
+				itx-color="danger"
+				[attr.data-measure]="look.id"
+			>
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: look }" />
+				Delete
+			</button>
+			<button
+				type="button"
+				interop-button
+				itx-color="danger"
+				aria-pressed="true"
+			>
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: look }" />
+				Pressed
+			</button>
+			<button
+				type="button"
+				interop-button
+				itx-color="danger"
+				aria-disabled="true"
+			>
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: look }" />
+				Disabled
+			</button>
+		</div>
+		<div class="confirm">
+			<p>Delete “Quarterly report”? It cannot be restored.</p>
+			<div class="row end">
+				<button type="button" interop-button="secondary">Cancel</button>
+				<button type="button" interop-button itx-color="danger">
+					<ng-container
+						*ngTemplateOutlet="icon; context: { $implicit: look }"
+					/>
+					Delete
+				</button>
+			</div>
+		</div>
+		<p class="reading">
+			Text {{ ratio(readings()[look.id]?.rest, 4.5) }} at rest,
+			{{ ratio(readings()[look.id]?.hover, 4.5) }} on hover,
+			{{ ratio(readings()[look.id]?.active, 4.5) }} when active. Edge
+			{{ ratio(readings()[look.id]?.edge, 3) }}.
+		</p>
+	</section>
+}
