@@ -1,0 +1,24 @@
+hgroup {
+	--itx-font-weight-wtf: 700;
+	padding-block: var(--itx-space-40);
+}
+
+.itx-home__title {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--itx-space-3);
+}
+
+.itx-home__tag {
+	font-weight: 700;
+}
+.itx-home__tag-variable-slot {
+	display: block;
+}
+
+.itx-home__feature-list {
+	& li {
+	}
+	& li > span {
+	}
+}
