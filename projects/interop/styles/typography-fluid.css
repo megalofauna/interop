@@ -5,8 +5,10 @@
  *
  * Each `--itx-font-size-f<role>` and `--itx-line-height-f<role>` grows linearly with the
  * viewport, from the next size down the scale at 320px to its own fixed size at 1400px, and holds
- * at both ends. The fixed token is the same role's, so the two sets meet at 1400px. Caption and the
- * body roles stay fixed, and so does h3's line height, which is 28px at both ends.
+ * at both ends. The fixed token is the same role's, so the two sets meet at 1400px. Caption stays
+ * fixed, as the smallest size, and so does h3's line height, which is 28px at both ends. fwtf is the
+ * one role above display with no fixed counterpart: 48px to 80px, with its own weight here. A role
+ * that shares a value with another reads its tokens, as in typography.css.
  *
  * The preferred value includes a rem term, so text still scales with the browser's font size.
  *
@@ -16,7 +18,7 @@
  *
  *   <h1 itx-font="fh1">
  *
- * Fluid roles: fdisplay, fh1–fh4.
+ * Fluid roles: fwtf, fdisplay, fh1–fh4, fp-lg, fp, fp-sm, flabel.
  */
 
 :root {
@@ -27,6 +29,11 @@
 	/* 32px at 320px, 40px at 1400px. */
 	--itx-font-size-fdisplay: clamp(2rem, 1.851852rem + 0.740741vw, 2.5rem);
 	--itx-line-height-fdisplay: clamp(2.5rem, 2.351852rem + 0.740741vw, 3rem);
+
+	/* 48px at 320px, 80px at 1400px, line 56px to 88px. Fluid only: no fixed role to meet. */
+	--itx-font-size-fwtf: clamp(3rem, 2.407407rem + 2.962963vw, 5rem);
+	--itx-line-height-fwtf: clamp(3.5rem, 2.907407rem + 2.962963vw, 5.5rem);
+	--itx-font-weight-wtf: 400;
 
 	/* 20px at 320px, 24px at 1400px. */
 	--itx-font-size-fh2: clamp(1.25rem, 1.175926rem + 0.37037vw, 1.5rem);
@@ -39,9 +46,30 @@
 	--itx-font-size-fh4: clamp(1rem, 0.962963rem + 0.185185vw, 1.125rem);
 	/* 24px at 320px, 28px at 1400px. */
 	--itx-line-height-fh4: clamp(1.5rem, 1.425926rem + 0.37037vw, 1.75rem);
+
+	/* 16px at 320px, 18px at 1400px, line 24px to 28px. */
+	--itx-font-size-fp-lg: var(--itx-font-size-fh4);
+	--itx-line-height-fp-lg: var(--itx-line-height-fh4);
+
+	/* 14px at 320px, 16px at 1400px, line 20px to 24px. */
+	--itx-font-size-fp: clamp(0.875rem, 0.837963rem + 0.185185vw, 1rem);
+	--itx-line-height-fp: clamp(1.25rem, 1.175926rem + 0.37037vw, 1.5rem);
+
+	/* 12px at 320px, 14px at 1400px, line 16px to 20px. */
+	--itx-font-size-fp-sm: clamp(0.75rem, 0.712963rem + 0.185185vw, 0.875rem);
+	--itx-line-height-fp-sm: clamp(1rem, 0.925926rem + 0.37037vw, 1.25rem);
+
+	--itx-font-size-flabel: var(--itx-font-size-fp-sm);
+	--itx-line-height-flabel: var(--itx-line-height-fp-sm);
 }
 
 @layer itx-reset {
+	:where([itx-font="fwtf"]) {
+		font-size: var(--itx-font-size-fwtf);
+		line-height: var(--itx-line-height-fwtf);
+		color: var(--itx-color-display);
+		font-weight: var(--itx-font-weight-wtf);
+	}
 	:where([itx-font="fdisplay"]) {
 		font-size: var(--itx-font-size-fdisplay);
 		line-height: var(--itx-line-height-fdisplay);
@@ -72,5 +100,21 @@
 		line-height: var(--itx-line-height-fh4);
 		color: var(--itx-color-h4);
 		font-weight: var(--itx-font-weight-h4);
+	}
+	:where([itx-font="fp-lg"]) {
+		font-size: var(--itx-font-size-fp-lg);
+		line-height: var(--itx-line-height-fp-lg);
+	}
+	:where([itx-font="fp"]) {
+		font-size: var(--itx-font-size-fp);
+		line-height: var(--itx-line-height-fp);
+	}
+	:where([itx-font="fp-sm"]) {
+		font-size: var(--itx-font-size-fp-sm);
+		line-height: var(--itx-line-height-fp-sm);
+	}
+	:where([itx-font="flabel"]) {
+		font-size: var(--itx-font-size-flabel);
+		line-height: var(--itx-line-height-flabel);
 	}
 }
