@@ -1,0 +1,40 @@
+hgroup {
+	[itx-font="fh1"],
+	[itx-font="fdisplay"] {
+		font-weight: 800;
+	}
+	padding-block: var(--itx-space-40);
+}
+
+.itx-home__title {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--itx-space-3);
+}
+
+.itx-home__tag {
+	font-weight: 400;
+	margin-block-start: var(--itx-space-6);
+}
+.itx-home__tag-variable-slot {
+	display: block;
+}
+
+.itx-home__feature-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--itx-space-24);
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	& li {
+		padding: 0;
+		margin: 0;
+		font-weight: 700;
+	}
+	& li > span {
+		display: block;
+		font-weight: 400;
+		color: var(--itx-neutral-400);
+	}
+}

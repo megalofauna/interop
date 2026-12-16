@@ -106,6 +106,15 @@ export const routes: Routes = [
 			import("./lab/button/button-lab").then((m) => m.ButtonLab),
 	},
 	{
+		path: "labs/button-color",
+		title: "Button color lab",
+		data: { lab: true },
+		loadComponent: () =>
+			import("./lab/button-color/button-color-lab").then(
+				(m) => m.ButtonColorLab,
+			),
+	},
+	{
 		path: "labs/badge",
 		title: "Badge lab",
 		data: { lab: true },

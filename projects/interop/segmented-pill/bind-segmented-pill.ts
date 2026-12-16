@@ -47,7 +47,12 @@ export function bindSegmentedPill(group: HTMLElement): () => void {
 	const shown = () => {
 		const pill = getComputedStyle(group, '::after');
 		const shift = pill.transform && pill.transform !== 'none' ? new DOMMatrixReadOnly(pill.transform) : null;
-		return [parseFloat(pill.left) + (shift?.e ?? 0), parseFloat(pill.top) + (shift?.f ?? 0), parseFloat(pill.width), parseFloat(pill.height)];
+		return [
+			parseFloat(pill.left) + (shift?.e ?? 0),
+			parseFloat(pill.top) + (shift?.f ?? 0),
+			parseFloat(pill.width),
+			parseFloat(pill.height),
+		];
 	};
 
 	/** Writes the selected segment's box, from where an absolute child of the control sits. */
@@ -62,7 +67,11 @@ export function bindSegmentedPill(group: HTMLElement): () => void {
 		const moved = selected !== null && segment !== selected;
 		// Where the pill shows now, mid-slide or not, so a quick second choice starts from there.
 		const from = moved ? shown() : null;
-		PROPERTIES.forEach((name, i) => group.style.setProperty(name, `${next[i]}px`));
+		// Named one by one, so scripts/check-undefined-tokens.mjs sees each token declared.
+		group.style.setProperty('--itx-segmented-pill-left', `${next[0]}px`);
+		group.style.setProperty('--itx-segmented-pill-top', `${next[1]}px`);
+		group.style.setProperty('--itx-segmented-pill-width', `${next[2]}px`);
+		group.style.setProperty('--itx-segmented-pill-height', `${next[3]}px`);
 		group.setAttribute('data-segmented-pill', '');
 		selected = segment;
 

@@ -12,7 +12,7 @@
 
 :root {
 	/* 4px at 320px, 8px at 1400px. */
-	--itx-space-fxs: clamp(0.25rem, 0.175926rem + 0.370370vw, 0.5rem);
+	--itx-space-fxs: clamp(0.25rem, 0.175926rem + 0.37037vw, 0.5rem);
 
 	/* 8px at 320px, 16px at 1400px. */
 	--itx-space-fsm: clamp(0.5rem, 0.351852rem + 0.740741vw, 1rem);

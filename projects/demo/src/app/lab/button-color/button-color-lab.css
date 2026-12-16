@@ -1,0 +1,135 @@
+/*
+ * Button color lab: four candidate looks for a danger button, itx-color="danger". Not shipped.
+ * Each look writes the button's own --itx-button-* tokens, so every state comes from the library's
+ * structure, and each rule outranks the library's :where() rules. Colors are the existing danger
+ * roles: --itx-role-text-danger (3:1 against the page) and --itx-role-background-danger.
+ */
+
+.button-color-lab [interop-button][itx-color="danger"] {
+	--role: var(--itx-role-text-danger);
+	/* The red pulled 30% toward the text color: the badge's readable text. */
+	--readable: color-mix(
+		in oklch,
+		var(--role) 70%,
+		light-dark(var(--itx-neutral-900), var(--itx-neutral-50))
+	);
+}
+
+/* ── Escalating: the neutral button with red text; red comes in on hover and press ──── */
+.button-color-lab
+	[data-look="escalating"]
+	[interop-button][itx-color="danger"] {
+	--fill: light-dark(var(--itx-neutral-100), var(--itx-neutral-800));
+	--itx-button-color: var(--readable);
+	--itx-button-background-color-hover: color-mix(
+		in oklch,
+		var(--role) 16%,
+		var(--fill)
+	);
+	--itx-button-background-color-active: color-mix(
+		in oklch,
+		var(--role) 26%,
+		var(--fill)
+	);
+	--itx-button-border-color-hover: var(--role);
+	--itx-button-border-color-active: var(--role);
+}
+
+/* ── Faint: a 6% red tint and a softer red border, deeper on hover ────────── */
+.button-color-lab [data-look="faint"] [interop-button][itx-color="danger"] {
+	--itx-button-background-color: color-mix(
+		in oklch,
+		var(--role) 6%,
+		transparent
+	);
+	--itx-button-background-color-hover: color-mix(
+		in oklch,
+		var(--role) 14%,
+		transparent
+	);
+	--itx-button-background-color-active: color-mix(
+		in oklch,
+		var(--role) 22%,
+		transparent
+	);
+	--itx-button-color: var(--readable);
+	--itx-button-border-color: color-mix(in oklch, var(--role) 70%, transparent);
+	--itx-button-border-color-hover: var(--role);
+	--itx-button-border-color-active: var(--role);
+}
+
+/* ── Tint: a 12% red tint, deeper on hover and when active, red text and border ──────── */
+.button-color-lab [data-look="tint"] [interop-button][itx-color="danger"] {
+	--itx-button-background-color: color-mix(
+		in oklch,
+		var(--role) 12%,
+		transparent
+	);
+	--itx-button-background-color-hover: color-mix(
+		in oklch,
+		var(--role) 20%,
+		transparent
+	);
+	--itx-button-background-color-active: color-mix(
+		in oklch,
+		var(--role) 28%,
+		transparent
+	);
+	--itx-button-color: var(--readable);
+	--itx-button-border-color: var(--role);
+}
+
+/* ── Deep: the danger fill made darker and less saturated, with white text ──────────── */
+.button-color-lab [data-look="deep"] [interop-button][itx-color="danger"] {
+	--itx-button-background-color: oklch(
+		from var(--itx-role-background-danger) calc(l - 0.08) calc(c * 0.75) h
+	);
+	--itx-button-background-color-hover: oklch(
+		from var(--itx-role-background-danger) calc(l - 0.12) calc(c * 0.75) h
+	);
+	--itx-button-background-color-active: oklch(
+		from var(--itx-role-background-danger) calc(l - 0.16) calc(c * 0.75) h
+	);
+	--itx-button-border-color: var(--itx-button-background-color);
+	--itx-button-border-color-hover: var(--itx-button-background-color-hover);
+	--itx-button-border-color-active: var(--itx-button-background-color-active);
+	--itx-button-color: white;
+}
+
+/* ── The page ────────────────────────────────────────────────────────────── */
+.button-color-lab .look {
+	display: grid;
+	gap: var(--itx-space-4);
+	max-inline-size: 36rem;
+
+	h2,
+	p {
+		margin: 0;
+	}
+}
+
+.button-color-lab .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--itx-space-2);
+}
+
+.button-color-lab .row.end {
+	justify-content: flex-end;
+}
+
+.button-color-lab .confirm {
+	display: grid;
+	gap: var(--itx-space-4);
+	padding: var(--itx-space-5);
+	border: var(--itx-border-width) solid
+		light-dark(var(--itx-neutral-200), var(--itx-neutral-700));
+	border-radius: var(--itx-radius, var(--itx-radius-base));
+}
+
+.button-color-lab .reading {
+	font-size: var(--itx-font-size-caption);
+	font-variant-numeric: tabular-nums;
+	color: light-dark(var(--itx-neutral-600), var(--itx-neutral-400));
+}

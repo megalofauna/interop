@@ -5,10 +5,14 @@
 
 /*
  * The app shell. Narrow, the navigation is a drawer behind the Menu button. From a 48rem container
- * up it is a sidebar in the page, and the button goes. A container query's size cannot come from a
- * custom property, so 48rem is written here, once, and the query sets --shell-nav to drawer or
- * sidebar. Everything else that changes with it reads --shell-nav: the header below, through a
- * style query, and the drawer-closing code in app.ts.
+ * up it is a sidebar in the page, and the button goes, on every page but Home: Home is full width
+ * and keeps the drawer. A container query's size cannot come from a custom property, so 48rem is
+ * written here, once, and the query sets two values the rest reads:
+ *
+ * - --shell-header: compact or full. Whether the header has room for Theme and the Search label,
+ *   which depends on the width alone. Read through a style query below.
+ * - --shell-nav: drawer or sidebar. What the navigation is, which also depends on the page. Read by
+ *   the drawer-closing code in app.ts.
  *
  * The content is at most 80rem wide and centered. The gutter is what is left of the container's
  * width (100cqi) either side of it, so the header and footer rules still run edge to edge.
@@ -17,6 +21,7 @@
  */
 .shell {
 	--shell-nav: drawer;
+	--shell-header: compact;
 	--shell-header-block-size: 4rem;
 	--shell-max-inline-size: 80rem;
 	--shell-gutter: max(0px, (100cqi - var(--shell-max-inline-size)) / 2);
@@ -28,7 +33,7 @@
 		"main"
 		"footer";
 	min-block-size: 100dvh;
-	background-color: light-dark(var(--itx-neutral-50), var(--itx-neutral-950));
+	background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-900));
 }
 
 .shell > header {
@@ -42,7 +47,7 @@
 	box-sizing: border-box;
 	block-size: var(--shell-header-block-size);
 	padding-inline: calc(var(--shell-gutter) + var(--itx-space-4));
-	background-color: light-dark(Canvas, var(--itx-neutral-900));
+	background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-900));
 	border-block-end: 1px solid
 		light-dark(var(--itx-neutral-200), var(--itx-neutral-800));
 }
@@ -60,8 +65,8 @@
 	grid-area: main;
 	min-inline-size: 0;
 	padding: var(--itx-space-4);
-	/*background-color: light-dark(var(--itx-neutral-50), var(--itx-neutral-900));*/
-	background-color: light-dark(var(--itx-neutral-50), var(--itx-neutral-950));
+	/*background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-9000);*/
+	background-color: light-dark(var(--itx-neutral-100), var(--itx-neutral-900));
 
 	h1 {
 		margin-top: var(--itx-space-12);
@@ -78,6 +83,20 @@
 
 @container shell (inline-size >= 48rem) {
 	.shell {
+		--shell-header: full;
+	}
+
+	.body > main {
+		padding: var(--itx-space-8);
+	}
+
+	/* Home's content is centered in the same 80rem as the header, from edge to edge of the shell. */
+	.shell:has(demo-home) > .body > main {
+		padding-inline: calc(var(--shell-gutter) + var(--itx-space-8));
+	}
+
+	/* Home has no sidebar: it keeps the drawer, and its content takes the sidebar's column. */
+	.shell:not(:has(demo-home)) {
 		--shell-nav: sidebar;
 		grid-template-columns: var(--shell-gutter) 16rem minmax(0, 1fr) var(
 				--shell-gutter
@@ -86,62 +105,59 @@
 			"header header header header"
 			"body body body body"
 			"footer footer footer footer";
-	}
 
-	/*
-	 * A row of its own on the shell's columns. It ends where the footer starts, so the sticky nav,
-	 * which can only stick inside its parent, stops there instead of covering the footer.
-	 */
-	.body {
-		grid-area: body;
-		display: grid;
-		grid-template-columns: subgrid;
-		grid-template-areas: ". nav main .";
-	}
+		/*
+		 * A row of its own on the shell's columns. It ends where the footer starts, so the sticky nav,
+		 * which can only stick inside its parent, stops there instead of covering the footer.
+		 */
+		.body {
+			grid-area: body;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-areas: ". nav main .";
+		}
 
-	.menu {
-		display: none;
-	}
+		.menu {
+			display: none;
+		}
 
-	/*
-	 * The same popover, shown in the page: a closed popover is only hidden by the browser's display: none.
-	 * It sticks below the header and scrolls on its own when the list is taller than the viewport.
-	 */
-	nav[popover] {
-		grid-area: nav;
-		display: block;
-		position: sticky;
-		inset-block-start: var(--shell-header-block-size);
-		align-self: start;
-		inline-size: auto;
-		/* The viewport's height, so its edge rule runs to the bottom of the screen. */
-		block-size: calc(100dvh - var(--shell-header-block-size));
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		opacity: 1;
-		translate: none;
-		color: inherit;
-		background-color: transparent;
-		border-width: 0;
-		border-inline-end-width: 1px;
-		border-inline-end-color: light-dark(
-			var(--itx-neutral-200),
-			var(--itx-neutral-800)
-		);
-		border-radius: 0;
-		box-shadow: none;
-		padding-block: var(--itx-space-6) var(--itx-space-24);
-		padding-inline: var(--itx-space-0) var(--itx-space-12);
-	}
-
-	.body > main {
-		padding: var(--itx-space-8);
+		/*
+		 * The same popover, shown in the page: a closed popover is only hidden by the browser's
+		 * display: none. It sticks below the header and scrolls on its own when the list is taller
+		 * than the viewport.
+		 */
+		nav[popover] {
+			grid-area: nav;
+			display: block;
+			position: sticky;
+			inset-block-start: var(--shell-header-block-size);
+			align-self: start;
+			inline-size: auto;
+			/* The viewport's height, so its edge rule runs to the bottom of the screen. */
+			block-size: calc(100dvh - var(--shell-header-block-size));
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			opacity: 1;
+			translate: none;
+			color: inherit;
+			background-color: transparent;
+			border-width: 0;
+			border-inline-end-width: 1px;
+			border-inline-end-color: light-dark(
+				var(--itx-neutral-200),
+				var(--itx-neutral-800)
+			);
+			border-radius: 0;
+			box-shadow: none;
+			padding-block: var(--itx-space-6) var(--itx-space-24);
+			padding-inline: var(--itx-space-0) var(--itx-space-12);
+		}
 	}
 }
 
 /*
- * The Theme control sits in the header, and in the drawer while the navigation is one, where the
- * header has no room for it. A browser without style queries keeps it in the header.
+ * The Theme control sits in the header, and in the drawer while the header is compact, with no room
+ * for it. A browser without style queries keeps it in the header.
  */
 nav .theme {
 	display: none;
@@ -154,7 +170,7 @@ nav .theme {
 	}
 }
 
-@container style(--shell-nav: drawer) {
+@container style(--shell-header: compact) {
 	header .theme {
 		display: none;
 	}

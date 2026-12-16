@@ -12,6 +12,7 @@ import invokers from "./examples/invokers.html";
 import radius from "./examples/radius.html";
 import sizes from "./examples/sizes.html";
 import withIcon from "./examples/with-icon.html";
+import tiered from "./examples/tiered.html";
 
 @Component({
 	selector: "demo-button",
@@ -29,6 +30,7 @@ export class ButtonDemo {
 		radius,
 		disabled,
 		invokers,
+		tiered,
 	};
 	protected readonly pressed = region(template, "pressed");
 	protected readonly busyCode = region(template, "busy");
