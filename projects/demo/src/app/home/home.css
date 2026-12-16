@@ -1,7 +1,6 @@
 hgroup {
-
 	[itx-font="fh1"],
-[itx-font="fdisplay"] {
+	[itx-font="fdisplay"] {
 		font-weight: 800;
 	}
 	padding-block: var(--itx-space-40);
