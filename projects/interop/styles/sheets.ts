@@ -35,6 +35,8 @@ import buttonInteropButtonBase from '../button/interop-button.base.css' with { l
 // @ts-expect-error The text loader turns the file into a string.
 import buttonInteropButtonStructure from '../button/interop-button.structure.css' with { loader: 'text' };
 // @ts-expect-error The text loader turns the file into a string.
+import buttonVariantsTiered from '../button/variants/tiered.css' with { loader: 'text' };
+// @ts-expect-error The text loader turns the file into a string.
 import iconInteropIconBase from '../icon/interop-icon.base.css' with { loader: 'text' };
 // @ts-expect-error The text loader turns the file into a string.
 import iconInteropIconStructure from '../icon/interop-icon.structure.css' with { loader: 'text' };
@@ -170,6 +172,7 @@ export const sheets: Record<string, string> = {
 	'styles/track.css': stylesTrack,
 	'button/interop-button.base.css': buttonInteropButtonBase,
 	'button/interop-button.structure.css': buttonInteropButtonStructure,
+	'button/variants/tiered.css': buttonVariantsTiered,
 	'icon/interop-icon.base.css': iconInteropIconBase,
 	'icon/interop-icon.structure.css': iconInteropIconStructure,
 	'badge/interop-badge.base.css': badgeInteropBadgeBase,
