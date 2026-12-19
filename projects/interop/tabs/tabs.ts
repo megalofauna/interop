@@ -1,4 +1,4 @@
-import { bindTabs, type TabsBinding } from 'interop';
+import { bindTabs, type TabsBinding, type TabsChangeDetail } from 'interop';
 
 /** On a server there is no DOM; the class still has to be declared, and is never defined there. */
 const Element = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
@@ -25,6 +25,8 @@ const Element = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
  * - `itx-hash` selects the tab whose panel matches the URL fragment.
  * - `itx-variant="segmented"`, and `itx-variant="segmented icon"`, choose the look. `itx-size` sets the size.
  *
+ * When the selection changes, the bar under the tabs slides to the new tab (styles/underscore.css).
+ *
  * Listen for `interop-tabs-change` to follow the selection, and call `select()` to change it from
  * code. The element owns `aria-selected`, the tabs' `tabindex` and the panels' `hidden`: write them
  * in the markup, and leave later changes to it.
@@ -33,6 +35,15 @@ export class InteropTabsElement extends Element {
 	static readonly observedAttributes = ['itx-activation', 'itx-hash'];
 
 	#unbind: TabsBinding | null = null;
+	/** The selected tab, kept so a change knows where the bar slides from. */
+	#selected: HTMLElement | null = null;
+
+	#onChange = (event: Event): void => {
+		const next = (event as CustomEvent<TabsChangeDetail>).detail.tab;
+		const previous = this.#selected;
+		this.#selected = next;
+		if (previous?.isConnected && previous !== next) slide(this, previous, next);
+	};
 
 	/** Selects a tab from code, by the tab or by the id of the panel it controls. Fires `interop-tabs-change`. */
 	select(tab: HTMLElement | string): void {
@@ -46,6 +57,7 @@ export class InteropTabsElement extends Element {
 	}
 
 	connectedCallback(): void {
+		this.addEventListener('interop-tabs-change', this.#onChange);
 		this.#bind();
 	}
 
@@ -53,8 +65,10 @@ export class InteropTabsElement extends Element {
 	connectedMoveCallback(): void {}
 
 	disconnectedCallback(): void {
+		this.removeEventListener('interop-tabs-change', this.#onChange);
 		this.#unbind?.();
 		this.#unbind = null;
+		this.#selected = null;
 	}
 
 	attributeChangedCallback(): void {
@@ -68,7 +82,61 @@ export class InteropTabsElement extends Element {
 			activation: this.getAttribute('itx-activation') === 'manual' ? 'manual' : 'automatic',
 			hash: this.hasAttribute('itx-hash'),
 		});
+		this.#selected = this.querySelector<HTMLElement>(':scope > [role="tablist"] > [role="tab"][aria-selected="true"]');
 	}
+}
+
+/** The slide under way on each tab list, so a quick second change starts from where the bar is. */
+interface Slide {
+	bar: Animation;
+	glow: Animation;
+	/** The tab it slides to, and the offset and scale it starts from there. */
+	tab: HTMLElement;
+	offset: number;
+	scale: number;
+}
+const slides = new WeakMap<HTMLElement, Slide>();
+
+/**
+ * Slides the tab list's bar from the previous tab to the next, and brightens the next tab's own bar
+ * over the same time. The bar is already anchored to the next tab, so the slide starts it from where
+ * it shows, with a transform. Nothing runs for the segmented look, which has its pill, or at a
+ * duration of 0, as under reduced motion.
+ */
+function slide(tabs: HTMLElement, previous: HTMLElement, next: HTMLElement): void {
+	const list = next.parentElement;
+	if (!list || tabs.matches('[itx-variant~="segmented"]') || typeof list.animate !== 'function') return;
+	const style = getComputedStyle(list);
+	const time = style.getPropertyValue('--itx-underscore-slide-duration').trim();
+	const duration = (parseFloat(time) || 0) * (/[^m]s$/.test(time) ? 1000 : 1);
+	if (duration <= 0 || getComputedStyle(list, '::after').display === 'none') return;
+	const easing = style.getPropertyValue('--itx-transition-timing-function').trim() || 'ease';
+	const vertical = list.getAttribute('aria-orientation') === 'vertical';
+
+	// Where the bar shows: on the previous tab, moved by any slide still under way toward it.
+	const box = previous.getBoundingClientRect();
+	const running = slides.get(list);
+	let [start, size] = vertical ? [box.top, box.height] : [box.left, box.width];
+	// From the slide's own eased progress, so the next slide starts where the bar shows.
+	const progress = running?.tab === previous ? running.bar.effect?.getComputedTiming().progress : null;
+	if (running && typeof progress === 'number') {
+		start += running.offset * (1 - progress);
+		size *= running.scale + (1 - running.scale) * progress;
+	}
+	running?.bar.cancel();
+	running?.glow.cancel();
+
+	const to = next.getBoundingClientRect();
+	const offset = start - (vertical ? to.top : to.left);
+	const scale = size / (vertical ? to.height : to.width);
+	const transform = vertical ? `translateY(${offset}px) scaleY(${scale})` : `translateX(${offset}px) scaleX(${scale})`;
+	const timing = { duration, easing, pseudoElement: '::after' };
+	const bar = list.animate([{ transform }, { transform: 'none' }], timing);
+	const glow = next.animate(
+		[{ backgroundColor: style.getPropertyValue('--itx-underscore-bar-background-color-arriving').trim() }, {}],
+		timing,
+	);
+	slides.set(list, { bar, glow, tab: next, offset, scale });
 }
 
 if (typeof customElements !== 'undefined' && !customElements.get('interop-tabs')) {
