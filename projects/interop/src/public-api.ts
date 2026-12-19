@@ -14,6 +14,7 @@ export { bindPendingAction } from './bind-pending-action';
 export { bindRadioHomeEnd } from './bind-radio-home-end';
 export { bindScrollArea } from './bind-scroll-area';
 export { bindSegmentedFit } from './bind-segmented-fit';
+export { bindSegmentedPill } from './bind-segmented-pill';
 export { bindSelectAll } from './bind-select-all';
 export { bindShortcut } from './bind-shortcut';
 export { bindSlider, paintSlider, type SliderOptions } from './bind-slider';
@@ -33,6 +34,7 @@ export {
 export { guardActivation } from './guard-activation';
 export { bindToasts, toast, type ToastColor, type ToastOptions } from './toast';
 export { scopeSelectAll } from './scope-select-all';
+export { slideIndicator, type SlideOptions } from './slide-indicator';
 export { splitLines } from './split-lines';
 export { drawIcons } from './draw-icons';
 export { getIcon, registerIcons, type IconDefinition, type IconPath } from './icon-registry';

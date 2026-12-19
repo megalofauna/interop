@@ -1,5 +1,4 @@
 import {
-	afterNextRender,
 	Component,
 	DestroyRef,
 	ElementRef,
@@ -12,7 +11,7 @@ import {
 	RouterLinkActive,
 	RouterOutlet,
 } from "@angular/router";
-import { bindTooltips } from "interop";
+import { bindSegmentedPill, bindTooltips } from "interop";
 import { catalog } from "./components/catalog";
 import { InteropBadge } from "interop/badge";
 import { InteropColorScheme } from "interop/color-scheme";
@@ -21,10 +20,6 @@ import { InteropIcon } from "interop/icon";
 import { InteropDrawer } from "interop/popover";
 import { InteropShortcut } from "interop/shortcut";
 import { InteropToasts } from "interop/toast";
-
-/** The controls whose pill bindSegmentedPill() slides: segmented radio groups and segmented tabs. */
-const SEGMENTED =
-	'fieldset[interop-radio-group~="segmented"], interop-tabs[itx-variant~="segmented"] > [role="tablist"]';
 
 @Component({
 	selector: "demo-root",
@@ -80,38 +75,7 @@ export class App {
 		// Every tooltip on every page, read from its markup when the pointer or focus reaches it.
 		inject(DestroyRef).onDestroy(bindTooltips());
 
-		// Every segmented control's pill slides in every engine. Controls come and go with the page
-		// and with each example, so each is bound when it appears and unbound when it leaves. The
-		// binder loads after the first render: until then the anchored pill is already in place.
-		const pills = new Map<HTMLElement, () => void>();
-		let bindSegmentedPill: ((control: HTMLElement) => () => void) | undefined;
-		let frame = 0;
-		let destroyed = false;
-		const sweep = () => {
-			frame = 0;
-			for (const [control, unbind] of pills)
-				if (!control.isConnected) {
-					unbind();
-					pills.delete(control);
-				}
-			if (!bindSegmentedPill) return;
-			for (const control of document.querySelectorAll<HTMLElement>(SEGMENTED))
-				if (!pills.has(control)) pills.set(control, bindSegmentedPill(control));
-		};
-		const added = new MutationObserver(() => {
-			frame ||= requestAnimationFrame(sweep);
-		});
-		afterNextRender(async () => {
-			({ bindSegmentedPill } = await import("interop/segmented-pill"));
-			if (destroyed) return;
-			sweep();
-			added.observe(document.body, { childList: true, subtree: true });
-		});
-		inject(DestroyRef).onDestroy(() => {
-			destroyed = true;
-			added.disconnect();
-			cancelAnimationFrame(frame);
-			for (const unbind of pills.values()) unbind();
-		});
+		// Every segmented radio group's pill slides in every engine. Segmented tabs slide their own.
+		inject(DestroyRef).onDestroy(bindSegmentedPill());
 	}
 }

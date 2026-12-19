@@ -292,7 +292,11 @@
 		box-shadow: var(--itx-segmented-pill-box-shadow);
 		border-radius: var(--itx-radius, var(--itx-radius-base));
 		corner-shape: var(--itx-corner-shape);
-		/* Chromium slides the pill to a new segment. Firefox and Safari move it without the slide. */
+		/*
+		 * Chromium slides the pill to a new segment. Firefox and Safari move it without the slide, unless
+		 * bindSegmentedPill() or interop/tabs slides it there with a transform, from its top left.
+		 */
+		transform-origin: top left;
 		transition-property: top, bottom, left, right;
 		transition-duration: var(--itx-segmented-transition-duration);
 		transition-timing-function: var(--itx-segmented-transition-timing-function);

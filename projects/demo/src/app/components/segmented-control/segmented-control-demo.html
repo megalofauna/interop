@@ -71,13 +71,14 @@
 	pseudo-element at all.
 </p>
 <p>
-	<code>bindSegmentedPill()</code>, from the optional
-	<code>interop/segmented-pill</code> add-on, slides it in all three. It
-	measures the checked segment, places the pill there, and slides it with the
-	Web Animations API over <code>--itx-segmented-transition-duration</code>. It
-	follows segmented tabs too. A <code>checked</code> set from script fires no
-	event, so call it again after one. This site binds every segmented control,
-	including the Theme control in the header.
+	<code>bindSegmentedPill()</code>, from <code>interop</code>, slides it in all
+	three. Call it once: it listens on the document, so every segmented radio
+	group slides, including ones added later. It slides the pill with the Web
+	Animations API over <code>--itx-segmented-transition-duration</code>. A
+	<code>checked</code> set from script fires no event, so the pill moves there
+	without the slide. Segmented tabs slide their pill without it. This site calls
+	it once, so every control here slides, including the Theme control in the
+	header.
 </p>
 <demo-example [html]="examples.pill" [ts]="examples.pillTs" />
 

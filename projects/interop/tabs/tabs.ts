@@ -1,4 +1,4 @@
-import { bindTabs, type TabsBinding, type TabsChangeDetail } from 'interop';
+import { bindTabs, slideIndicator, type TabsBinding, type TabsChangeDetail } from 'interop';
 
 /** On a server there is no DOM; the class still has to be declared, and is never defined there. */
 const Element = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
@@ -25,7 +25,8 @@ const Element = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
  * - `itx-hash` selects the tab whose panel matches the URL fragment.
  * - `itx-variant="segmented"`, and `itx-variant="segmented icon"`, choose the look. `itx-size` sets the size.
  *
- * When the selection changes, the bar under the tabs slides to the new tab (styles/underscore.css).
+ * When the selection changes, the bar under the tabs, or the segmented pill, slides to the new tab in
+ * every browser (styles/underscore.css, styles/segmented.css).
  *
  * Listen for `interop-tabs-change` to follow the selection, and call `select()` to change it from
  * code. The element owns `aria-selected`, the tabs' `tabindex` and the panels' `hidden`: write them
@@ -86,57 +87,41 @@ export class InteropTabsElement extends Element {
 	}
 }
 
-/** The slide under way on each tab list, so a quick second change starts from where the bar is. */
-interface Slide {
-	bar: Animation;
-	glow: Animation;
-	/** The tab it slides to, and the offset and scale it starts from there. */
-	tab: HTMLElement;
-	offset: number;
-	scale: number;
-}
-const slides = new WeakMap<HTMLElement, Slide>();
+/** The new tab's own bar brightening on each tab list, so a quick second change cancels it. */
+const glows = new WeakMap<HTMLElement, Animation>();
 
 /**
- * Slides the tab list's bar from the previous tab to the next, and brightens the next tab's own bar
- * over the same time. The bar is already anchored to the next tab, so the slide starts it from where
- * it shows, with a transform. Nothing runs for the segmented look, which has its pill, or at a
- * duration of 0, as under reduced motion.
+ * Slides the tab list's bar, or the segmented pill, from the previous tab to the next. The bar also
+ * brightens the next tab's own bar over the same time. Nothing runs at a duration of 0, as under
+ * reduced motion.
  */
 function slide(tabs: HTMLElement, previous: HTMLElement, next: HTMLElement): void {
 	const list = next.parentElement;
-	if (!list || tabs.matches('[itx-variant~="segmented"]') || typeof list.animate !== 'function') return;
+	if (!list) return;
 	const style = getComputedStyle(list);
-	const time = style.getPropertyValue('--itx-underscore-slide-duration').trim();
-	const duration = (parseFloat(time) || 0) * (/[^m]s$/.test(time) ? 1000 : 1);
-	if (duration <= 0 || getComputedStyle(list, '::after').display === 'none') return;
-	const easing = style.getPropertyValue('--itx-transition-timing-function').trim() || 'ease';
-	const vertical = list.getAttribute('aria-orientation') === 'vertical';
-
-	// Where the bar shows: on the previous tab, moved by any slide still under way toward it.
-	const box = previous.getBoundingClientRect();
-	const running = slides.get(list);
-	let [start, size] = vertical ? [box.top, box.height] : [box.left, box.width];
-	// From the slide's own eased progress, so the next slide starts where the bar shows.
-	const progress = running?.tab === previous ? running.bar.effect?.getComputedTiming().progress : null;
-	if (running && typeof progress === 'number') {
-		start += running.offset * (1 - progress);
-		size *= running.scale + (1 - running.scale) * progress;
+	if (tabs.matches('[itx-variant~="segmented"]')) {
+		slideIndicator(list, previous, next, {
+			duration: style.getPropertyValue('--itx-segmented-transition-duration'),
+			easing: style.getPropertyValue('--itx-segmented-transition-timing-function').trim(),
+		});
+		return;
 	}
-	running?.bar.cancel();
-	running?.glow.cancel();
-
-	const to = next.getBoundingClientRect();
-	const offset = start - (vertical ? to.top : to.left);
-	const scale = size / (vertical ? to.height : to.width);
-	const transform = vertical ? `translateY(${offset}px) scaleY(${scale})` : `translateX(${offset}px) scaleX(${scale})`;
-	const timing = { duration, easing, pseudoElement: '::after' };
-	const bar = list.animate([{ transform }, { transform: 'none' }], timing);
-	const glow = next.animate(
-		[{ backgroundColor: style.getPropertyValue('--itx-underscore-bar-background-color-arriving').trim() }, {}],
-		timing,
+	const timing = {
+		duration: style.getPropertyValue('--itx-underscore-slide-duration'),
+		easing: style.getPropertyValue('--itx-transition-timing-function').trim(),
+	};
+	const bar = slideIndicator(list, previous, next, { ...timing, axis: list.getAttribute('aria-orientation') === 'vertical' ? 'y' : 'x' });
+	glows.get(list)?.cancel();
+	if (!bar) return;
+	const arriving = style.getPropertyValue('--itx-underscore-bar-background-color-arriving').trim();
+	glows.set(
+		list,
+		next.animate([{ backgroundColor: arriving }, {}], {
+			duration: bar.effect?.getTiming().duration as number,
+			easing: timing.easing || 'ease',
+			pseudoElement: '::after',
+		}),
 	);
-	slides.set(list, { bar, glow, tab: next, offset, scale });
 }
 
 if (typeof customElements !== 'undefined' && !customElements.get('interop-tabs')) {
