@@ -21,7 +21,7 @@
 
 <h2>A segmented control</h2>
 <demo-example [html]="examples.basic" [bind]="bindView" />
-<p>View is {{ view() }}.</p>
+<p class="itx-demo-panel">View is {{ view() }}.</p>
 
 <h2>Vertical</h2>
 <p>
@@ -62,6 +62,24 @@
 	16.7:1 in dark.
 </p>
 <demo-example [html]="examples.looks" [css]="examples.looksCss" [bind]="fit" />
+
+<h2>Sliding in every browser</h2>
+<p>
+	The pill is anchored to the checked segment. Chromium slides it when the
+	choice changes. Firefox and Safari move it at once: neither transitions an
+	inset when its anchor changes, and WebKit does not transition an inset of a
+	pseudo-element at all.
+</p>
+<p>
+	<code>bindSegmentedPill()</code>, from the optional
+	<code>interop/segmented-pill</code> add-on, slides it in all three. It
+	measures the checked segment, places the pill there, and slides it with the
+	Web Animations API over <code>--itx-segmented-transition-duration</code>. It
+	follows segmented tabs too. A <code>checked</code> set from script fires no
+	event, so call it again after one. This site binds every segmented control,
+	including the Theme control in the header.
+</p>
+<demo-example [html]="examples.pill" [ts]="examples.pillTs" />
 
 <h2>Sizes</h2>
 <demo-example [html]="examples.sizes" [bind]="fit" />
