@@ -100,6 +100,65 @@
 	border-inline-start-color: var(--itx-tree-row-border-inline-start-color-current);
 }
 
+/*
+ * The sliding bar. The tree's ::after sits on the current link's bar, the same width and color, so
+ * at rest it adds nothing. Give it a view transition name and a view transition moves it from the
+ * old current link to the new one in every engine:
+ *
+ *   #site-nav > ul[interop-tree] { --itx-tree-view-transition-name: site-nav; }
+ *
+ * The name must be unique on the page, so it is none by default and each tree that slides takes its
+ * own. The slide takes --itx-transition-duration-slower. During the transition the new current
+ * link's bar brightens from --itx-tree-row-border-inline-start-color-arriving over the same time, so
+ * it reaches full color as the bar arrives. The bar hides when no current link shows, such as inside a closed branch.
+ */
+@supports (anchor-name: --a) {
+	:where(ul[interop-tree]) {
+		position: relative;
+		anchor-scope: --itx-tree-current;
+	}
+
+	:where(ul[interop-tree] li > a:is([aria-current="page"], [aria-current="true"])) {
+		anchor-name: --itx-tree-current;
+	}
+
+	/* Only during a view transition, so a page nav's link, current as the page scrolls, stays still. */
+	:where(:root:active-view-transition ul[interop-tree] li > a:is([aria-current="page"], [aria-current="true"])) {
+		animation: itx-tree-arrive var(--itx-transition-duration-slower) var(--itx-transition-timing-function);
+	}
+
+	:where(ul[interop-tree])::after {
+		content: "";
+		position: absolute;
+		position-anchor: --itx-tree-current;
+		inset-block: anchor(top) anchor(bottom);
+		inset-inline-start: anchor(start);
+		inline-size: var(--itx-tree-row-border-inline-start-width);
+		background-color: var(--itx-tree-row-border-inline-start-color-current);
+		pointer-events: none;
+		view-transition-name: var(--itx-tree-view-transition-name);
+		view-transition-class: itx-tree-bar;
+	}
+
+	:where(
+		ul[interop-tree]:not(:has(li > a:is([aria-current="page"], [aria-current="true"]))),
+		ul[interop-tree]:has(details:not([open]) li > a:is([aria-current="page"], [aria-current="true"]))
+	)::after {
+		display: none;
+	}
+}
+
+@keyframes itx-tree-arrive {
+	from {
+		border-inline-start-color: var(--itx-tree-row-border-inline-start-color-arriving);
+	}
+}
+
+::view-transition-group(*.itx-tree-bar) {
+	animation-duration: var(--itx-transition-duration-slower);
+	animation-timing-function: var(--itx-transition-timing-function);
+}
+
 /* Forced colors draw a transparent border in the text color, so the rest bar takes the page color. */
 @media (forced-colors: active) {
 	:where(ul[interop-tree] :is(li > a, details > summary)) {
@@ -108,5 +167,10 @@
 
 	:where(ul[interop-tree] li > a:is([aria-current="page"], [aria-current="true"], :target-current)) {
 		border-inline-start-color: Highlight;
+	}
+
+	/* A forced background would paint the bar in the page color over the Highlight bar. */
+	:where(ul[interop-tree])::after {
+		display: none;
 	}
 }
