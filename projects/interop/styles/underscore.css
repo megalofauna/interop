@@ -106,6 +106,59 @@
 	inline-size: var(--itx-underscore-bar-size);
 }
 
+/* ── Sliding bar ───────────────────────────────────────────────────────── */
+
+/*
+ * The tab list's own bar, anchored to the selected tab and drawn over that tab's bar, the same size
+ * and color, so at rest it adds nothing. When the selection changes, <interop-tabs> slides it from
+ * the old tab to the new one over --itx-underscore-slide-duration. The new tab's bar brightens from
+ * --itx-underscore-bar-background-color-arriving over the same time, so it reaches full color as
+ * the sliding bar arrives.
+ */
+:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"]) {
+	--itx-underscore-bar-background-color-arriving: light-dark(var(--itx-neutral-300), var(--itx-neutral-700));
+	--itx-underscore-slide-duration: var(--itx-transition-duration-slower);
+}
+
+@supports (anchor-name: --a) {
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"]) {
+		position: relative;
+		anchor-scope: --itx-underscore-current;
+	}
+
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"] > [role="tab"][aria-selected="true"]) {
+		anchor-name: --itx-underscore-current;
+	}
+
+	/* The new tab's bar brightens as the bar arrives. A transition would outrank that animation. */
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"] > [role="tab"][aria-selected="true"])::after {
+		transition-property: none;
+	}
+
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"])::after {
+		content: "";
+		position: absolute;
+		position-anchor: --itx-underscore-current;
+		inset-inline: anchor(start) anchor(end);
+		inset-block-end: anchor(bottom);
+		block-size: var(--itx-underscore-bar-size);
+		background-color: var(--itx-underscore-bar-background-color-current);
+		transform-origin: top left;
+		pointer-events: none;
+	}
+
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"][aria-orientation="vertical"])::after {
+		inset-block: anchor(top) anchor(bottom);
+		inset-inline: auto anchor(end);
+		block-size: auto;
+		inline-size: var(--itx-underscore-bar-size);
+	}
+
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"]:not(:has(> [role="tab"][aria-selected="true"])))::after {
+		display: none;
+	}
+}
+
 /* ── Forced colors ─────────────────────────────────────────────────────── */
 
 @media (forced-colors: active) {
@@ -128,5 +181,10 @@
 		nav[interop-page-nav]:not([itx-orientation="vertical"]) > ul > li > a:hover:not([aria-current="true"], :is(:target-current))
 	)::after {
 		background-color: CanvasText;
+	}
+
+	/* A forced background would paint the sliding bar in the page color over the Highlight bar. */
+	:where(interop-tabs:not([itx-variant~="segmented"]) > [role="tablist"])::after {
+		display: none;
 	}
 }

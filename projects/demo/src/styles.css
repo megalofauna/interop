@@ -14,3 +14,12 @@
 .aka {
 	font-style: italic;
 }
+
+/* Each navigation is a view transition for the sidebar's bar alone. The page changes at once. */
+::view-transition-old(root) {
+	display: none;
+}
+
+::view-transition-new(root) {
+	animation: none;
+}

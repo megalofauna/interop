@@ -13,9 +13,9 @@ export const examples = {
 <!-- Stacked only when the row does not fit: bindSegmentedFit(), or in Angular -->
 <fieldset interop-radio-group="segmented" interop-segmented-fit>…</fieldset>
 `,
-	pillTs: `import "interop/segmented-pill/segmented-pill.css";
-import { bindSegmentedPill } from "interop/segmented-pill";
+	pillTs: `import { bindSegmentedPill } from "interop";
 
-bindSegmentedPill(document.querySelector('fieldset[interop-radio-group~="segmented"]')!);
+// Once, for every segmented radio group in the document.
+bindSegmentedPill();
 `,
 };

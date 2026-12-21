@@ -13,6 +13,10 @@
 	--itx-tree-row-border-inline-start-width: var(--itx-border-width-strong);
 	/* The current page's bar: 3:1 against the page (WCAG 1.4.11). */
 	--itx-tree-row-border-inline-start-color-current: light-dark(var(--itx-neutral-900), var(--itx-neutral-50));
+	/* Where a new current page's bar starts as the sliding bar arrives. */
+	--itx-tree-row-border-inline-start-color-arriving: light-dark(var(--itx-neutral-300), var(--itx-neutral-700));
+	/* None: a tree slides its bar only with a name of its own, unique on the page. */
+	--itx-tree-view-transition-name: none;
 
 	/* The rail sits under the middle of the disclosure marker. */
 	--itx-tree-rail-inset: var(--itx-space-6);

@@ -200,3 +200,8 @@ nav .theme {
 		display: none;
 	}
 }
+
+/* The sidebar's bar slides to the new page on each navigation (interop-tree.structure.css). */
+#site-nav > ul[interop-tree] {
+	--itx-tree-view-transition-name: site-nav;
+}
