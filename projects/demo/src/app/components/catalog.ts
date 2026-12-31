@@ -207,9 +207,9 @@ export const catalog = [
 	{
 		slug: "theme-switcher",
 		title: "Theme switcher",
-		summary: "Light, Dark and System, as a segmented control.",
-		builtFrom: ["segmented-control"],
-		helpers: ["bindColorScheme"],
+		summary: "One icon button: light, dark, and back to the system.",
+		builtFrom: ["button", "badge", "tooltip"],
+		helpers: ["bindColorSchemeToggle", "bindColorScheme"],
 	},
 	{
 		slug: "toast",

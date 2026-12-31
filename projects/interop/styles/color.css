@@ -1,7 +1,7 @@
 /*
  * The page's color scheme. Every Interop color is a light-dark() pair, so with both schemes declared
- * the page follows the system. `itx-color-scheme` on the root picks one; bindColorScheme() sets it and
- * remembers it. A page that never declared a scheme would resolve every pair to its light value.
+ * the page follows the system. `itx-color-scheme` on the root picks one, set and stored by
+ * bindColorSchemeToggle() or bindColorScheme(). A page that never declared a scheme would resolve every pair to its light value.
  */
 :where(:root) {
 	color-scheme: light dark;
@@ -13,6 +13,28 @@
 
 :where(:root[itx-color-scheme="dark"]) {
 	color-scheme: dark;
+}
+
+/*
+ * itx-color-scheme-when: show only when the page is "light", "dark", or "chosen" (a stored choice).
+ * Media query only applies with no choice set. Unwrapped so it beats component display.
+ */
+:root[itx-color-scheme="light"] [itx-color-scheme-when="dark"],
+:root[itx-color-scheme="dark"] [itx-color-scheme-when="light"],
+:root:not([itx-color-scheme]) [itx-color-scheme-when="chosen"] {
+	display: none;
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([itx-color-scheme]) [itx-color-scheme-when="dark"] {
+		display: none;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([itx-color-scheme]) [itx-color-scheme-when="light"] {
+		display: none;
+	}
 }
 
 :root {

@@ -1,63 +1,80 @@
 # Theme switcher — Mental Model Card
 
-A pattern: Light, Dark and System as a segmented radio group, with
-`bindColorScheme()`. The demo page is `projects/demo/src/app/components/theme-switcher/`
-(`/components/theme-switcher`), and the site header uses it.
+A pattern. One icon button, `bindColorSchemeToggle()`, in the site header and
+on the demo page (`projects/demo/src/app/components/theme-switcher/`,
+`/components/theme-switcher`). A segmented radio group of Light, Dark and
+System, `bindColorScheme()`, is the settings-page form.
 
 ## Files
 
 ```
-projects/interop/styles/color.css             the root color-scheme rules, first in the file
-projects/interop/src/bind-color-scheme.ts     bindColorScheme()
-projects/interop/color-scheme/color-scheme.ts InteropColorScheme, fieldset[interopColorScheme]
+projects/interop/styles/color.css             root color-scheme rules; itx-color-scheme-when
+projects/interop/src/bind-color-scheme.ts     bindColorScheme(), bindColorSchemeToggle()
+projects/interop/color-scheme/color-scheme.ts InteropColorScheme, fieldset|button[interopColorScheme]
 ```
+
+Framework-free in `interop`. The directive only binds after render and unbinds
+on destroy; on a button its inputs pass `labels` and `status`.
 
 ## How it works
 
 - `interop.css` declares `color-scheme: light dark` on the root, so every
-  `light-dark()` color follows the system with no script. Without it a page
-  resolves every pair to its light value.
-- `itx-color-scheme="light"` or `"dark"` on the root picks one.
-- `bindColorScheme(fieldset)`:
-  - a radio with value `light` or `dark` sets the attribute and stores it in
-    `localStorage` under `itx-color-scheme`; any other value (`system`) removes
-    both;
-  - on bind it checks the stored scheme's radio;
-  - it follows the root attribute (a MutationObserver), so several switchers on
-    one page stay in step, and `storage` events, so other tabs do;
-  - storage that throws (some private modes) leaves the choice for the page's
-    life only.
+  `light-dark()` color follows the system with no script.
+- `itx-color-scheme="light"` or `"dark"` on the root picks one. Stored in
+  `localStorage` under `itx-color-scheme`.
+- Toggle press: switch to the other scheme. If that is the system's, remove the
+  stored choice and the attribute; else store and set it.
+- The rule runs only on a press. A stored choice the system later matches
+  stays; System is then two presses away.
+
+| System | Stored | Page | Icon | Name | Dot |
+|---|---|---|---|---|---|
+| light | none | light | moon | Switch to dark theme | no |
+| light | dark | dark | sun | Switch to System theme (light) | yes |
+| dark | none | dark | sun | Switch to light theme | no |
+| dark | light | light | moon | Switch to System theme (dark) | yes |
+
+- After a press it announces the result: "Dark theme", "System theme (light)".
+  `announce()` uses `ariaNotify()`, else the `status` element.
+- The name is written into the `aria-labelledby` target (the label tooltip),
+  else `aria-label`. It updates on a press, a root attribute change
+  (MutationObserver), an OS change (`matchMedia`) and a `storage` event.
+- `itx-color-scheme-when="light" | "dark" | "chosen"` shows an element in one
+  state, in CSS, so icon and dot are right on first paint.
+- The button starts `hidden`; the binder shows it. `[interop-button][hidden]`
+  keeps `hidden` working.
 - A blocking script in `<head>` sets the stored attribute before first paint;
-  `<meta name="color-scheme" content="light dark">` paints the canvas right
-  before CSS loads. Both are on the demo's `index.html` and the pattern page.
+  `<meta name="color-scheme" content="light dark">` paints the canvas before
+  CSS loads. Both are in the demo's `index.html` and on the pattern page.
+- Storage that throws (some private modes) keeps the choice for the page's life.
 
 ## Accessibility rules
 
-- Three options, System first in meaning and the default. A two-state toggle
-  loses System.
-- The group's name is "Theme" (a visually hidden legend in the header) and
-  never changes. Text labels; icons only beside them, `aria-hidden`.
-- No live region: a radio change is already announced.
-- If two states are required: `<button aria-pressed>` with a fixed name
-  ("Dark theme"). Not `role="switch"`, not an icon alone.
-- Component CSS never uses `@media (prefers-color-scheme)`: it would ignore the
-  switcher.
+- The icon shows where a press goes (sun on a dark page) and matches the name.
+- Action name, no `aria-pressed`: the name changes with the state.
+- The System way back is in the name, not only the dot. The dot is
+  `aria-hidden`.
+- Label tooltip for sighted users; touch gets no tooltip, the name still reads.
+- Radio group form: name "Theme", never changes; no announcement, the radio
+  change is read.
+- `@media (prefers-color-scheme)` only under `:root:not([itx-color-scheme])`,
+  as in `itx-color-scheme-when`. Alone it ignores the stored choice.
 
 ## Tests
 
-- `src/bind-color-scheme.spec.ts`: default, set and remember, back to System,
-  stored scheme on bind, unknown stored value, another tab, another switcher or
-  a script, unbinding. Node's own `localStorage` global has no methods under
-  test, so the spec stubs an in-memory one.
-- Chrome 155, on the demo: Space on Dark sets `dark`, the canvas turns
-  neutral-900, a reload with the system light keeps dark, System clears it; the
-  page's switcher and the header's stay in step; page checks pass.
-- Not yet tested: Firefox and Safari, a flash on a slow reload, speech output.
+- `src/bind-color-scheme.spec.ts`: radio group (8) and toggle (10): each table
+  row, press back to System, a later system match kept, OS change renames,
+  stored choice on bind, radio group and other tab in step, custom labels,
+  `aria-label` fallback, unbind hides. `localStorage` and `matchMedia` are
+  stubbed.
+- Chromium, Playwright WebKit and Zen (Gecko 159), production build: icon, dot
+  and name through two presses; reload keeps the choice; 32px at 1280 and
+  600px; focus opens the tooltip; WebKit announces through the status element.
+- Not yet tested: VoiceOver, real Safari.
 
 ## Research
 
-Tailwind, MDN, Geist, shadcn and Starlight ship three options with System as
-the default; Soueidan and Rutter use radios; Roselli and Giraudel use
-`aria-pressed` with a fixed name where only two states fit. The Web Preferences
-API (`navigator.preferences.colorScheme.requestOverride()`) was retired into
-Media Queries 5 and is not in Chrome 155.
+Verou, Chrome for Developers and Lim Chee Aun: two states, the system's scheme
+as the way back, decided at press time. Tailwind, MDN, Geist, shadcn and
+Starlight ship three options; that is the radio group form here. The Web
+Preferences API was retired into Media Queries 5.

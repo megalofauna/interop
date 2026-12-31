@@ -31,3 +31,5 @@ export { TablerNote } from './note';
 export { TablerDeviceFloppy } from './device-floppy';
 export { TablerLayoutGrid } from './layout-grid';
 export { TablerListDetails } from './list-details';
+export { TablerSun } from './sun';
+export { TablerMoon } from './moon';

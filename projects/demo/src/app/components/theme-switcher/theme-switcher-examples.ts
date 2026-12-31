@@ -1,6 +1,22 @@
 /** The markup the theme switcher page shows, written to be copied. */
 export const examples = {
-	html: `<fieldset interop-radio-group="segmented" itx-size="sm" interopColorScheme>
+	html: `<button
+	interop-button="icon"
+	type="button"
+	itx-size="sm"
+	interopColorScheme
+	[interopColorSchemeStatus]="themeStatus"
+	aria-labelledby="tip-theme"
+	hidden
+>
+	<svg interop-icon name="tabler-sun" itx-color-scheme-when="dark"></svg>
+	<svg interop-icon name="tabler-moon" itx-color-scheme-when="light"></svg>
+	<span interop-badge="dot" itx-badge-position="top-end" itx-color-scheme-when="chosen" aria-hidden="true"></span>
+</button>
+<span interop-tooltip="label" id="tip-theme" popover="hint" role="tooltip"></span>
+<span #themeStatus role="status" itx-visually-hidden></span>
+`,
+	radios: `<fieldset interop-radio-group="segmented" itx-size="sm" interopColorScheme>
 	<legend itx-visually-hidden>Theme</legend>
 	<label><input type="radio" name="theme" value="light" /> Light</label>
 	<label><input type="radio" name="theme" value="dark" /> Dark</label>
@@ -30,12 +46,31 @@ export const examples = {
 	color-scheme: dark;
 }
 `,
-	ts: `import { bindColorScheme } from "interop";
+	ts: `import { bindColorSchemeToggle, bindTooltips } from "interop";
 
-// Without Angular. Returns a function that removes the behavior.
-bindColorScheme(document.querySelector("fieldset"));
+// Without Angular: the markup above, minus its bindings. Each call returns an unbind function.
+bindTooltips();
+bindColorSchemeToggle(document.querySelector('[aria-labelledby="tip-theme"]'), {
+	status: document.querySelector('[role="status"]'),
+});
 `,
-	toggle: `<!-- Only if two states are required. It loses "System": one press stops following the OS. -->
-<button interop-button type="button" aria-pressed="false">Dark theme</button>
+	when: `/* In interop.css, styles/color.css. */
+:root[itx-color-scheme="light"] [itx-color-scheme-when="dark"],
+:root[itx-color-scheme="dark"] [itx-color-scheme-when="light"],
+:root:not([itx-color-scheme]) [itx-color-scheme-when="chosen"] {
+	display: none;
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([itx-color-scheme]) [itx-color-scheme-when="dark"] {
+		display: none;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([itx-color-scheme]) [itx-color-scheme-when="light"] {
+		display: none;
+	}
+}
 `,
 };
