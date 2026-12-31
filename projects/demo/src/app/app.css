@@ -9,8 +9,8 @@
  * and keeps the drawer. A container query's size cannot come from a custom property, so 48rem is
  * written here, once, and the query sets two values the rest reads:
  *
- * - --shell-header: compact or full. Whether the header has room for Theme and the Search label,
- *   which depends on the width alone. Read through a style query below.
+ * - --shell-header: compact or full. Whether the header has room for the Search label, which
+ *   depends on the width alone. Read through a style query below.
  * - --shell-nav: drawer or sidebar. What the navigation is, which also depends on the page. Read by
  *   the drawer-closing code in app.ts.
  *
@@ -155,14 +155,6 @@
 	}
 }
 
-/*
- * The Theme control sits in the header, and in the drawer while the header is compact, with no room
- * for it. A browser without style queries keeps it in the header.
- */
-nav .theme {
-	display: none;
-}
-
 /* A key hint is for a keyboard; a touch screen with no mouse has none. */
 @media (hover: none) and (pointer: coarse) {
 	.search kbd {
@@ -171,15 +163,6 @@ nav .theme {
 }
 
 @container style(--shell-header: compact) {
-	header .theme {
-		display: none;
-	}
-
-	nav .theme {
-		display: block;
-		margin-block-start: var(--itx-space-6);
-	}
-
 	/* Search is its icon alone, square, and keeps its name. */
 	.search {
 		aspect-ratio: 1;

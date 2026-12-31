@@ -1,29 +1,47 @@
 <h1>Theme switcher</h1>
 <p class="aka">Also known as theme toggle, dark mode toggle, appearance.</p>
 <p class="built-from">
-	Built from a
-	<a routerLink="/components/segmented-control">segmented control</a>, with
-	<code>bindColorScheme()</code>.
+	Built from an <a routerLink="/components/button">icon button</a>, a
+	<a routerLink="/components/badge">dot badge</a> and a
+	<a routerLink="/components/tooltip">label tooltip</a>, with
+	<code>bindColorSchemeToggle()</code>.
 </p>
 <p>
-	Three options: Light, Dark and System. System is the default: the page follows
-	the operating system until the user chooses. A two-state toggle has no way
-	back to System, so one press stops the page following the system for good. The
-	group's name is "Theme" whatever is chosen, and changing it needs no
-	announcement: a screen reader says the radio button it lands on.
+	One button switches between light and dark. The page follows the operating
+	system until the first press. A press that lands on the system's scheme
+	forgets the choice, so the page follows the system again. A dot on the button
+	shows that a choice is stored, and the button's name says where a press goes.
 </p>
 
-<h2>A theme switcher</h2>
+<h2>A theme toggle</h2>
 <p>
-	It is the same control as the one in this site's header, and the two stay in
-	step.
+	It is the same control as the one in this site's header. The two stay in step.
 </p>
-<fieldset interop-radio-group="segmented" itx-size="sm" interopColorScheme>
-	<legend itx-visually-hidden>Theme</legend>
-	<label><input type="radio" name="page-theme" value="light" /> Light</label>
-	<label><input type="radio" name="page-theme" value="dark" /> Dark</label>
-	<label><input type="radio" name="page-theme" value="system" /> System</label>
-</fieldset>
+<button
+	interop-button="icon"
+	type="button"
+	itx-size="sm"
+	interopColorScheme
+	[interopColorSchemeStatus]="pageThemeStatus"
+	aria-labelledby="page-tip-theme"
+	hidden
+>
+	<svg interop-icon name="tabler-sun" itx-color-scheme-when="dark"></svg>
+	<svg interop-icon name="tabler-moon" itx-color-scheme-when="light"></svg>
+	<span
+		interop-badge="dot"
+		itx-badge-position="top-end"
+		itx-color-scheme-when="chosen"
+		aria-hidden="true"
+	></span>
+</button>
+<span
+	interop-tooltip="label"
+	id="page-tip-theme"
+	popover="hint"
+	role="tooltip"
+></span>
+<span #pageThemeStatus role="status" itx-visually-hidden></span>
 <figure
 	interop-code-block
 	language="html"
@@ -32,36 +50,123 @@
 ></figure>
 <figure interop-code-block language="ts" [code]="examples.ts"></figure>
 
+<h2>What a press does</h2>
+<p>
+	A press switches to the other scheme. If that is the system's scheme, the
+	stored choice is removed. Otherwise the choice is stored. The rule runs only
+	on a press: a choice the system later comes to match stays stored.
+</p>
+<table interop-table>
+	<thead>
+		<tr>
+			<th scope="col">System</th>
+			<th scope="col">Stored</th>
+			<th scope="col">Page</th>
+			<th scope="col">Icon</th>
+			<th scope="col">Name</th>
+			<th scope="col">Dot</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>light</td>
+			<td>none</td>
+			<td>light</td>
+			<td>moon</td>
+			<td>Switch to dark theme</td>
+			<td>no</td>
+		</tr>
+		<tr>
+			<td>light</td>
+			<td>dark</td>
+			<td>dark</td>
+			<td>sun</td>
+			<td>Switch to System theme (light)</td>
+			<td>yes</td>
+		</tr>
+		<tr>
+			<td>dark</td>
+			<td>none</td>
+			<td>dark</td>
+			<td>sun</td>
+			<td>Switch to light theme</td>
+			<td>no</td>
+		</tr>
+		<tr>
+			<td>dark</td>
+			<td>light</td>
+			<td>light</td>
+			<td>moon</td>
+			<td>Switch to System theme (dark)</td>
+			<td>yes</td>
+		</tr>
+	</tbody>
+</table>
+<p>
+	The icon shows the scheme a press switches to, matching the name. After a
+	press the new scheme is announced: "Dark theme", or "System theme (light)".
+	Names and announcements take a <code>labels</code> option for other languages.
+	Browsers without <code>ariaNotify()</code> announce through the
+	<code>status</code> element.
+</p>
+<p>
+	The rule follows
+	<a href="https://lea.verou.me/blog/2026/dark-mode-toggles/">Lea Verou</a>,
+	<a
+		href="https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/dark-mode-toggle"
+		>Chrome for Developers</a
+	>
+	and
+	<a href="https://cheeaun.github.io/dark-mode-wrong/">Lim Chee Aun</a>: two
+	states, with the system's scheme as the way back.
+</p>
+
+<h2>Icons and the dot</h2>
+<p>
+	<code>itx-color-scheme-when</code> shows an element only in one state:
+	<code>"light"</code> or <code>"dark"</code> when the page is in that scheme,
+	<code>"chosen"</code> while a choice is stored. It is plain CSS, so the right
+	icon and dot paint before any script runs. It works on any element, such as a
+	logo for each scheme.
+</p>
+<figure interop-code-block language="css" [code]="examples.when"></figure>
+
 <h2>How the page changes</h2>
 <p>
 	Every Interop color is a <code>light-dark()</code> pair, and
-	<code>interop.css</code> declares both schemes on the root, so System costs no
-	script. <code>bindColorScheme()</code> sets
+	<code>interop.css</code> declares both schemes on the root, so following the
+	system costs no script. The toggle sets
 	<code>itx-color-scheme="light"</code> or <code>"dark"</code> on the root and
-	remembers it in local storage; System removes both. It follows a change made
-	by another switcher or in another tab.
+	stores it in local storage. Removing both returns the page to the system.
+	Other switchers and other tabs follow.
 </p>
 <figure interop-code-block language="css" [code]="examples.css"></figure>
 <p>
-	Colors of your own follow the switcher only through
-	<code>light-dark()</code>. A <code>prefers-color-scheme</code> media query
-	reads the system and ignores the switcher.
+	Colors of your own follow the toggle only through <code>light-dark()</code>. A
+	<code>prefers-color-scheme</code> media query reads the system and ignores the
+	stored choice.
 </p>
 
 <h2>No flash on load</h2>
 <p>
-	The helper runs after the page renders, so a page reloaded in the scheme the
+	The toggle binds after the page renders, so a page reloaded in the scheme the
 	user chose would first paint in the system's. Put this in the
 	<code>&lt;head&gt;</code>, before the stylesheets. The meta tag lets the
 	browser paint its own canvas in the right scheme before any CSS loads.
 </p>
 <figure interop-code-block language="html" [code]="examples.head"></figure>
 
-<h2>Two states</h2>
+<h2>Three options</h2>
 <p>
-	If a design insists on two states, use a button with
-	<code>aria-pressed</code> and a name that does not change. Not a switch role,
-	which screen readers report unevenly, and not a sun or moon icon alone, which
-	can mean the current theme or the next one.
+	A settings page has room to show every choice. A segmented radio group with
+	Light, Dark and System uses <code>bindColorScheme()</code>, shares the stored
+	choice with the toggle, and needs no announcement: a screen reader says the
+	radio button it lands on.
 </p>
-<figure interop-code-block language="html" [code]="examples.toggle"></figure>
+<fieldset interop-radio-group="segmented" itx-size="sm" interopColorScheme>
+	<legend itx-visually-hidden>Theme</legend>
+	<label><input type="radio" name="page-theme" value="light" /> Light</label>
+	<label><input type="radio" name="page-theme" value="dark" /> Dark</label>
+	<label><input type="radio" name="page-theme" value="system" /> System</label>
+</fieldset>
+<figure interop-code-block language="html" [code]="examples.radios"></figure>

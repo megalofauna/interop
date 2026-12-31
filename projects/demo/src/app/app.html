@@ -80,18 +80,31 @@
 			<span class="search-label">Search</span>
 			<kbd></kbd>
 		</button>
-		<div class="theme">
-			<fieldset
-				interop-radio-group="segmented"
-				itx-size="sm"
-				interopColorScheme
-			>
-				<legend itx-visually-hidden>Theme</legend>
-				<label><input type="radio" name="theme" value="light" /> Light</label>
-				<label><input type="radio" name="theme" value="dark" /> Dark</label>
-				<label><input type="radio" name="theme" value="system" /> System</label>
-			</fieldset>
-		</div>
+		<button
+			interop-button="icon"
+			type="button"
+			itx-size="sm"
+			interopColorScheme
+			[interopColorSchemeStatus]="themeStatus"
+			aria-labelledby="tip-theme"
+			hidden
+		>
+			<svg interop-icon name="tabler-sun" itx-color-scheme-when="dark"></svg>
+			<svg interop-icon name="tabler-moon" itx-color-scheme-when="light"></svg>
+			<span
+				interop-badge="dot"
+				itx-badge-position="top-end"
+				itx-color-scheme-when="chosen"
+				aria-hidden="true"
+			></span>
+		</button>
+		<span
+			interop-tooltip="label"
+			id="tip-theme"
+			popover="hint"
+			role="tooltip"
+		></span>
+		<span #themeStatus role="status" itx-visually-hidden></span>
 	</header>
 
 	<dialog
@@ -246,26 +259,6 @@
 					</details>
 				</li>
 			</ul>
-			<!-- The header's Theme control, in the drawer while the navigation is one. -->
-			<div class="theme">
-				<fieldset
-					interop-radio-group="segmented"
-					itx-size="sm"
-					interopColorScheme
-				>
-					<legend>Theme</legend>
-					<label
-						><input type="radio" name="menu-theme" value="light" /> Light</label
-					>
-					<label
-						><input type="radio" name="menu-theme" value="dark" /> Dark</label
-					>
-					<label
-						><input type="radio" name="menu-theme" value="system" />
-						System</label
-					>
-				</fieldset>
-			</div>
 		</nav>
 
 		<main>
