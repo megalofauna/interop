@@ -25,5 +25,7 @@
 	"note",
 	"device-floppy",
 	"layout-grid",
-	"list-details"
+	"list-details",
+	"sun",
+	"moon"
 ]
