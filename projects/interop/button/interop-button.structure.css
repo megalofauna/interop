@@ -25,6 +25,11 @@
 	transition-timing-function: var(--itx-button-transition-timing-function);
 }
 
+/* Keep [hidden] working. */
+:where(:is(button, summary)[interop-button][hidden]) {
+	display: none;
+}
+
 :where(:is(button, summary)[interop-button]:focus-visible) {
 	color: var(--itx-button-color-focus-visible);
 	background-color: var(--itx-button-background-color-focus-visible);
