@@ -11,10 +11,10 @@ one thing, use [tabs](tabs.md). For a menu, a popover; for a dialog, a dialog.
 
 ```
 projects/interop/disclosure/
-  interop-disclosure.structure.css   summary row, content, height animation, row look; names list at the top
+  interop-disclosure.structure.css   summary row, content, row look; names list at the top
   interop-disclosure.base.css        token values, the row
   public-api.ts                      empty: CSS only
-projects/interop/styles/disclosure.css   the chevron, shared with the tree
+projects/interop/styles/disclosure.css   the chevron and the height easing, shared with the tree
 ```
 
 The demo pages are `components/disclosure/` and `patterns/accordion/`.
@@ -61,11 +61,19 @@ The demo pages are `components/disclosure/` and `patterns/accordion/`.
   focus ring is inset, as in the other gapless rows (`styles/outline.css`).
 - The summary's first line is centered in its minimum height with padding, so a
   long label wraps and the chevron stays on its first line.
-- `::details-content` eases its height from 0 to `auto` (`interpolate-size`) and
-  back (`content-visibility` with `allow-discrete`), on the shared duration.
-  Only where `interpolate-size` is supported: elsewhere nothing eases and the
-  content opens and closes at once, because easing the padding alone left the
-  height to snap after it (Playwright WebKit 27.2).
+- The height eases open and shut on the shared duration, with no script
+  (`styles/disclosure.css`). The `<details>` is a grid, and the content's row
+  eases between `0fr` and `1fr`. Do not use `interpolate-size` for this: only
+  Chromium supports it.
+- Closing content stays visible until it has closed. WebKit does not transition
+  `content-visibility`, so `--_disclosure-content-visibility` carries the value
+  and is transitioned in its place, with `step-end` closing and `step-start`
+  opening.
+- The content's padding eases with it. The transition names
+  `padding-block-start` and `padding-block-end`, because WebKit does not
+  transition the `padding-block` shorthand on `::details-content`.
+- `slideIndicator()`, which slides the segmented pill and the tab bar, is not
+  used here: it moves an `::after` between two elements.
 - Closed content adds no width. A disclosure fills a block container. In a
   shrink-to-fit parent, such as a popover or a flex item that does not stretch,
   it grows when it opens, so give that parent a width.
@@ -86,14 +94,19 @@ The demo pages are `components/disclosure/` and `patterns/accordion/`.
 - `styles/target-size.spec.ts` (both summary heights), `forced-colors.spec.ts`
   (exempt: the chevron's block is in `styles/disclosure.css`), `motion.spec.ts`,
   `preferences.spec.ts`.
+- `npm run test:browser` (`check-disclosure.mjs`), Chromium and Playwright
+  WebKit 27.2: a disclosure, a tree branch and a nested branch ease both ways
+  with the content visible; closed content is hidden and takes no focus; a
+  disclosure in a taller container keeps its summary's height; reduced motion
+  stops the easing.
+- Gecko 162 (Zen), on the demo: a disclosure and a tree branch ease both ways.
 - Chrome 156, on the demo: Enter opens a row and closes the open one in its
   `name` group; Space closes it; the ring is inset; forced colors keep the
   chevron, hairlines and text; the page checks pass on disclosure, accordion,
   flow and tree.
-- Playwright WebKit 27.2: `name`, `::details-content` and `:open` work; no
-  height animation.
-- Not yet tested: screen reader speech for a heading inside a summary; Firefox;
-  real Safari; find-in-page opening a closed one; print.
+- A text fragment opens a closed one in Chromium and Playwright WebKit 27.2.
+- Not yet tested: screen reader speech for a heading inside a summary; real
+  Safari, which can lack what Playwright WebKit supports; print.
 
 ## Not built
 

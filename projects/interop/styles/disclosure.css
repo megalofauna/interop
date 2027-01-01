@@ -1,6 +1,7 @@
 /*
  * The disclosure look: a chevron before a <summary>'s text that turns to point down when its
- * <details> opens. It replaces the browser's triangle. The tree's branches wear it:
+ * <details> opens, and content whose height eases open and shut. The chevron replaces the browser's
+ * triangle. The disclosure and the tree's branches wear it:
  *
  *   <ul interop-tree role="list">
  *     <li>
@@ -10,21 +11,55 @@
  *
  * The chevron is a mask over the text color, so it follows hover and current; in forced colors it is
  * CanvasText. It sits in the middle of the summary's first line, and a long label wraps beside it.
- * In right-to-left text it points left when closed. The turn reads the shared duration, so reduced
- * motion stops it. The summary keeps its role: screen readers still announce it as expanded or
- * collapsed.
+ * In right-to-left text it points left when closed. The summary keeps its role: screen readers still
+ * announce it as expanded or collapsed.
  *
- * Each rule names the summary of every component that wears the look. Loaded after the components
- * that wear it, because it overrides their summary's display.
+ * The content sits in a grid row that eases between 0fr and 1fr, because only Chromium eases a height
+ * to `auto`. The turn and the height read the shared duration, so reduced motion stops both.
+ *
+ * Each rule names every component that wears the look. Loaded after them, because it overrides their
+ * summary's display.
  */
+
+:where(ul[interop-tree] details, details[interop-disclosure]) {
+	--itx-disclosure-transition-duration: var(--itx-transition-duration);
+	--itx-disclosure-transition-timing-function: var(--itx-transition-timing-function);
+	/*
+	 * Closed content is hidden, but only once it has closed. WebKit does not transition
+	 * content-visibility, so this property carries the value and is transitioned in its place.
+	 */
+	--_disclosure-content-visibility: hidden;
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto 0fr;
+	/* In a taller container, the summary's row keeps its own height. */
+	align-content: start;
+	transition-property: grid-template-rows, --_disclosure-content-visibility;
+	transition-duration: var(--itx-disclosure-transition-duration);
+	/* step-end hides the content at the end of closing; step-start shows it at the start of opening. */
+	transition-timing-function: var(--itx-disclosure-transition-timing-function), step-end;
+	transition-behavior: allow-discrete;
+}
+
+:where(:is(ul[interop-tree] details, details[interop-disclosure])[open]) {
+	--_disclosure-content-visibility: visible;
+
+	grid-template-rows: auto 1fr;
+	transition-timing-function: var(--itx-disclosure-transition-timing-function), step-start;
+}
+
+:where(ul[interop-tree] details, details[interop-disclosure])::details-content {
+	min-block-size: 0;
+	overflow: clip;
+	content-visibility: var(--_disclosure-content-visibility);
+}
 
 :where(:is(ul[interop-tree] details, details[interop-disclosure]) > summary) {
 	--itx-disclosure-marker-size: 1em;
 	--itx-disclosure-marker-gap: var(--itx-space-1_5);
 	/* Tabler's chevron-right. Only the mask's shape counts, so its stroke color does not matter. */
 	--itx-disclosure-marker-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6l-6 6'/%3E%3C/svg%3E");
-	--itx-disclosure-transition-duration: var(--itx-transition-duration);
-	--itx-disclosure-transition-timing-function: var(--itx-transition-timing-function);
 
 	display: flex;
 	align-items: start;

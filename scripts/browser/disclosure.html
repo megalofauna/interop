@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Disclosures and tree branches on a plain page</title>
+		<link rel="stylesheet" href="dist/interop.css" />
+		<style>
+			body {
+				max-inline-size: 40rem;
+				margin: 2rem auto;
+				padding-inline: 1rem;
+			}
+			.tall {
+				display: flex;
+				block-size: 200px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Disclosures and tree branches</h1>
+		<details id="disclosure" interop-disclosure>
+			<summary>When does an order ship?</summary>
+			<p>Orders placed before noon ship the same day.</p>
+			<p><a href="#rates">Shipping rates</a></p>
+		</details>
+		<div class="tall">
+			<details id="stretched" interop-disclosure="row">
+				<summary>Can I change the address?</summary>
+				<p>Until the order ships.</p>
+			</details>
+		</div>
+		<nav aria-label="Docs">
+			<ul interop-tree role="list">
+				<li>
+					<details id="branch">
+						<summary>Guides</summary>
+						<ul role="list">
+							<li><a href="#install">Install</a></li>
+							<li>
+								<details id="nested">
+									<summary>Deploy</summary>
+									<ul role="list">
+										<li><a href="#netlify">Netlify</a></li>
+										<li><a href="#vercel">Vercel</a></li>
+									</ul>
+								</details>
+							</li>
+						</ul>
+					</details>
+				</li>
+			</ul>
+		</nav>
+	</body>
+</html>

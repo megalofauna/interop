@@ -7,10 +7,10 @@
  *   </details>
  *
  * The browser gives it Enter and Space, the expanded state, find-in-page (a match opens a closed
- * one), and one-open-at-a-time for disclosures that share a `name`. The chevron is the shared
- * disclosure look (styles/disclosure.css). Where the browser can animate to `auto`, the content's
- * height eases open and shut; elsewhere it opens at once. `interop-disclosure="row"` is a full-width
- * row with a hover fill and a hairline above and below, which the accordion pattern stacks.
+ * one), and one-open-at-a-time for disclosures that share a `name`. The chevron, and
+ * the height that eases open and shut, are the shared disclosure look (styles/disclosure.css).
+ * `interop-disclosure="row"` is a full-width row with a hover fill and a hairline above and below,
+ * which the accordion pattern stacks.
  *
  * Also known as:
  *   details           HTML, GOV.UK, Web Awesome
@@ -20,8 +20,6 @@
  * Disclosure is the name in ARIA APG, Apple HIG, Spectrum and React Aria.
  */
 :where(details[interop-disclosure]) {
-	/* Lets the content's height animate to and from `auto`, where supported. */
-	interpolate-size: allow-keywords;
 	border-block: var(--itx-disclosure-border-width) solid var(--itx-disclosure-border-color);
 }
 
@@ -53,26 +51,17 @@
 	}
 }
 
-/* The content. Closed, it has no height; open, it eases to its own. */
+/* The content. Its padding eases with its height, so a closed one takes no space. */
 :where(details[interop-disclosure])::details-content {
-	block-size: 0;
-	overflow: clip;
 	padding-block: var(--itx-space-0);
 	padding-inline: var(--itx-disclosure-content-padding-inline);
-}
-
-/* Without interpolate-size the height cannot ease to `auto`, so nothing eases and the content opens at once. */
-@supports (interpolate-size: allow-keywords) {
-	:where(details[interop-disclosure])::details-content {
-		transition-property: block-size, padding-block, content-visibility;
-		transition-duration: var(--itx-disclosure-transition-duration);
-		transition-timing-function: var(--itx-disclosure-transition-timing-function);
-		transition-behavior: allow-discrete;
-	}
+	/* The longhands: WebKit does not transition the padding-block shorthand here. */
+	transition-property: padding-block-start, padding-block-end;
+	transition-duration: var(--itx-disclosure-transition-duration);
+	transition-timing-function: var(--itx-disclosure-transition-timing-function);
 }
 
 :where(details[interop-disclosure][open])::details-content {
-	block-size: auto;
 	padding-block: var(--itx-disclosure-content-padding-block);
 }
 
