@@ -51,6 +51,7 @@ navigation in `app.html` is a tree too.
 | Branch with its own page | The summary is a label. The page is the branch's first child link. A link inside `<summary>` is a control inside a control |
 | Levels | From the nesting: Chrome reports `listitem level=N`. No `aria-level` |
 | Marker | A chevron from `styles/disclosure.css`, the shared disclosure look: a mask over the text color that turns 90° on open, mirrored in RTL, `CanvasText` in forced colors. It replaces the browser's triangle (`list-style: none`, and `::-webkit-details-marker` for Safari) |
+| Opening | A branch's height eases open and shut on the shared duration, from `styles/disclosure.css`. See [disclosure](disclosure.md) |
 | Indent | Nested `<ul>` margin and padding, with a 1px rail on its inline-start under the parent's marker |
 | Rows | Links and summaries, 32px minimum, text wraps |
 | Current | `aria-current="page"`: a 2px inline-start bar (`--itx-border-width-strong`), weight 600 and a fill |
@@ -74,9 +75,11 @@ navigation in `app.html` is a tree too.
 - axe in `a11y.spec.ts`; audit rules in `audit.spec.ts`.
 - Chrome 155, by hand: Tab order, Enter and Space toggle a branch, ring at
   every stop, a text fragment opens both levels, forced colors, 320px.
+- `npm run test:browser` (`check-disclosure.mjs`), Chromium and Playwright
+  WebKit: a branch and a nested one ease both ways. Gecko 162 (Zen): a branch does.
 - `npm run test:pages`: the tree page and every page with the site nav.
 
-Not tested: screen reader output, Safari and Firefox.
+Not tested: screen reader output, real Safari, and the rest of the tree in Firefox.
 
 ## Declined
 

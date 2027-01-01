@@ -2,6 +2,7 @@
 // on any failure: npm run test:browser
 import { chromium, webkit } from "playwright";
 import { checkCharacterCount } from "./check-character-count.mjs";
+import { checkDisclosure } from "./check-disclosure.mjs";
 import { checkHydration } from "./check-hydration.mjs";
 import { checkList } from "./check-list.mjs";
 import { checkPassword } from "./check-password.mjs";
@@ -19,6 +20,7 @@ const checks = {
 	validation: checkValidation,
 	progress: checkProgress,
 	list: checkList,
+	disclosure: checkDisclosure,
 	hydration: checkHydration,
 	react: checkReact,
 	tooltips: checkTooltips,
